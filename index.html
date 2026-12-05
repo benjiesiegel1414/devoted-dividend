@@ -214,6 +214,46 @@
     footer nav a{color:var(--ink2)}
     footer p{max-width:720px;margin:6px auto}
 
+
+    /* ===== Sensational income hero ===== */
+    .money{position:relative;overflow:hidden;margin:30px auto 0;border-radius:24px;padding:34px 34px 26px;text-align:center;color:#EFFFF6;
+      background:radial-gradient(120% 90% at 50% 0%,#1E6B4C 0%,#0F3D2E 45%,#08241B 100%);box-shadow:0 30px 80px rgba(15,61,46,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+    .money::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent);pointer-events:none}
+    .money-glow{position:absolute;width:520px;height:520px;left:50%;top:-260px;transform:translateX(-50%);background:radial-gradient(circle,rgba(61,226,150,.45),transparent 65%);filter:blur(10px);animation:glow 5s ease-in-out infinite;pointer-events:none}
+    @keyframes glow{0%,100%{opacity:.65;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.12)}}
+    .money>*:not(.money-glow){position:relative}
+    .money-top{display:flex;justify-content:center;align-items:center;gap:10px}
+    .live{display:inline-flex;align-items:center;gap:7px;background:rgba(61,226,150,.16);border:1px solid rgba(61,226,150,.45);color:#7CF2B9;font-size:11px;font-weight:800;letter-spacing:.14em;padding:5px 11px;border-radius:999px}
+    .live i{width:8px;height:8px;border-radius:50%;background:#3DE296;box-shadow:0 0 0 0 rgba(61,226,150,.7);animation:ping 1.6s infinite}
+    @keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,226,150,.7)}80%,100%{box-shadow:0 0 0 10px rgba(61,226,150,0)}}
+    .money-lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#A9DCC4;font-weight:700}
+    .money-big{margin-top:14px;display:flex;align-items:baseline;justify-content:center;gap:12px;flex-wrap:wrap}
+    .money-big span{font-size:clamp(52px,9vw,104px);font-weight:800;letter-spacing:-4px;line-height:1;background:linear-gradient(180deg,#FFFFFF 10%,#9BF5C8 70%,#3DE296);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(61,226,150,.25);font-variant-numeric:tabular-nums}
+    .money-big small{font-size:20px;color:#A9DCC4;font-weight:700}
+    .money-sub{color:#BFE8D3;font-size:14px;margin-top:8px}
+    .money-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+    .money-row div,.money-tick div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 12px;backdrop-filter:blur(4px)}
+    .money-row span,.money-tick span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#A9DCC4;font-weight:700}
+    .money-row b{display:block;font-size:clamp(22px,3.4vw,34px);font-weight:800;letter-spacing:-1px;color:#fff;margin-top:4px;font-variant-numeric:tabular-nums}
+    .money-tick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+    .money-tick b{display:block;font-size:clamp(20px,2.8vw,28px);font-weight:800;color:#7CF2B9;margin-top:4px;font-variant-numeric:tabular-nums}
+    .money-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+    .money-chips span{font-size:12.5px;color:#CDEBDD;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.1);padding:6px 12px;border-radius:999px}
+    .money-chips b{color:#fff}
+    /* ===== Big centered unlock box ===== */
+    .dd-gate{min-height:620px!important}
+    .dd-gate-card{width:min(720px,94%)!important;padding:44px 40px!important;border:2px solid var(--green3)!important;border-radius:24px!important;box-shadow:0 40px 100px rgba(15,61,46,.28)!important}
+    .dd-lock{font-size:44px!important}
+    .dd-gate-card h3{font-size:clamp(26px,3.6vw,38px)!important;letter-spacing:-1.2px!important;line-height:1.15}
+    .dd-sub{font-size:15.5px!important;margin:12px auto 22px!important;max-width:540px}
+    .dd-perks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--green3);margin-bottom:20px}
+    .dd-gate-form input[type=email]{height:58px!important;font-size:16px!important;border-radius:14px!important;border:2px solid var(--line)!important}
+    .dd-gate-form input[type=email]:focus{outline:0;border-color:var(--green3)!important}
+    .dd-gate-form button{height:58px!important;padding:0 26px!important;font-size:16px!important;border-radius:14px!important;box-shadow:0 10px 24px rgba(15,61,46,.25)}
+    .dd-gate-fine{font-size:12.5px!important;margin-top:12px!important}
+    .ad.open em{color:var(--green3)}
+    .ad.open .price{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.5px}
+    @media (max-width:760px){.money{padding:26px 16px 20px;border-radius:20px}.money-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.money-row div,.money-tick div{padding:11px 8px}.money-tick{grid-template-columns:minmax(0,1fr)}.money-big span{letter-spacing:-2px}.dd-gate{min-height:600px!important}.dd-gate-card{padding:30px 20px!important}}
     /* ===== Responsive ===== */
     @media (max-width:1399px){:root{--rail:180px}.ad span{font-size:11px}.ad img{width:38px;height:38px}}
     @media (min-width:1180px){body{padding:0 calc(var(--rail) + 24px)}}
@@ -260,30 +300,32 @@
     <h1>The real dividend portfolio of a <span class="g">full-time dividend investor</span></h1>
     <p class="lede">11 years of dividend investing. Financially free at 31. Here is every ETF and stock I own and the <u id="lede-income">$119.9K a year</u> it pays me. Updated weekly.</p>
 
+    <section class="money" id="income" aria-label="My dividend income">
+        <div class="money-glow"></div>
+        <div class="money-top"><span class="live"><i></i>LIVE</span><span class="money-lbl">My dividend income</span></div>
+        <div class="money-big"><span id="annual-income">$0</span><small>/ year</small></div>
+        <div class="money-sub">paid to me in dividends, every single year</div>
+        <div class="money-row">
+            <div><span>Every month</span><b id="monthly-income">$0</b></div>
+            <div><span>Every week</span><b id="weekly-income">$0</b></div>
+            <div><span>Every day</span><b id="daily-income">$0</b></div>
+        </div>
+        <div class="money-tick">
+            <div><span>Earned while you've been on this page</span><b id="tick-page">$0.0000</b></div>
+            <div><span>Earned so far today</span><b id="tick-today">$0.00</b></div>
+        </div>
+        <div class="money-chips"><span><b id="holding-count">63</b> holdings</span><span><b>11 yrs</b> dividend investing</span><span><b>Free at 31</b></span><span><b>84K+</b> on X</span></div>
+    </section>
+
     <div class="cta-row">
         <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search-input" placeholder='Search my holdings, e.g. "JEPI"' aria-label="Search holdings"></label>
         <a class="btn" href="#holdings" id="hero-unlock">🔓 Unlock all holdings</a>
     </div>
-    <nav class="mini-nav"><a href="#holdings">Portfolio</a><i>·</i><a href="#income">Income</a><i>·</i><a href="#story">My story</a><i>·</i><a href="#tools">Tools</a><i>·</i><a href="https://x.com/DevotedDividend" target="_blank" rel="noopener">X</a><i>·</i><a href="https://topdividendetfs.com/advertise" target="_blank" rel="noopener">Advertise</a></nav>
+    <nav class="mini-nav"><a href="#holdings">Portfolio</a><i>·</i><a href="#income">Income</a><i>·</i><a href="#story">My story</a><i>·</i><a href="#tools">Tools</a><i>·</i><a href="https://x.com/DevotedDividend" target="_blank" rel="noopener">X</a><i>·</i><a href="https://buy.stripe.com/fZu14o1g95ym5HVeFa1Fe0s" target="_blank" rel="noopener">Advertise ($99/mo)</a></nav>
 
-    <section class="sec" id="income">
-        <div class="sec-h"><h2>My dividend income</h2><a href="#holdings">See what pays it ›</a></div>
-        <div class="stats">
-            <div class="st"><span class="tag">LIVE</span><div class="k">Annual income</div><div class="v g" id="annual-income">$—</div><div class="s">per year</div></div>
-            <div class="st"><div class="k">Monthly income</div><div class="v" id="monthly-income">$—</div><div class="s">per month</div></div>
-            <div class="st"><div class="k">Weekly income</div><div class="v" id="weekly-income">$—</div><div class="s">per week</div></div>
-            <div class="st"><div class="k">Holdings</div><div class="v" id="holding-count">—</div><div class="s">ETFs and stocks</div></div>
-            <div class="st"><div class="k">Investing for</div><div class="v">11 yrs</div><div class="s">financially free at 31</div></div>
-            <div class="st"><div class="k">Following</div><div class="v">84K+</div><div class="s">on X @DevotedDividend</div></div>
-        </div>
-    </section>
 
     <div class="sq-grid" id="sqTop" aria-label="Sponsors"></div>
 
-    <section class="sec" id="picks">
-        <div class="sec-h"><h2>From my portfolio</h2><a href="#holdings">View all ›</a></div>
-        <div class="cards" id="cards"><div class="loading">Loading…</div></div>
-    </section>
 
     <section class="sec" id="holdings">
         <div class="board">
@@ -300,22 +342,6 @@
         </div>
     </section>
 
-    <section class="sec two">
-        <div class="panel">
-            <div class="sec-h" style="margin:0"><div><h3>Where my income is headed</h3><div class="sub" id="proj-sub">If I reinvest every dividend at today's yield (no price growth)</div></div>
-                <div class="seg" id="yrs"><button data-y="1">1Y</button><button data-y="5" class="on">5Y</button><button data-y="10">10Y</button><button data-y="20">20Y</button></div></div>
-            <div class="chart" id="cbox"><svg id="csvg" viewBox="0 0 600 230" role="img" aria-label="Projected dividend income"></svg><div class="tip" id="ctip"></div></div>
-        </div>
-        <div class="panel calc">
-            <h3>What would my portfolio pay you?</h3>
-            <div class="sub">At my portfolio's overall yield of <b id="py">~6.6%</b></div>
-            <div class="amt" id="amtv">$100,000</div>
-            <input type="range" id="amt" min="5000" max="1000000" step="5000" value="100000" aria-label="Amount invested">
-            <div class="out"><div><b id="oy">$0</b><span>Year</span></div><div><b id="om">$0</b><span>Month</span></div><div><b id="ow">$0</b><span>Week</span></div></div>
-            <div class="goal" style="margin-top:16px"><div class="sub">My goal: $10,000 a month</div><div class="bar"><i id="goal"></i></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)"><span id="goal-now">$—/mo</span><b id="goal-pct" style="color:var(--green3)">—</b></div></div>
-            <div class="note">Illustration only. Not financial advice.</div>
-        </div>
-    </section>
 
     <section class="sec panel" id="story">
         <div class="story"><img src="/img/dd-logo.png" alt="Devoted Dividend" width="96" height="96">
@@ -324,14 +350,6 @@
         <div class="facts"><div><b>11 yrs</b><span>dividend investing</span></div><div><b>31</b><span>age I hit financial freedom</span></div><div><b id="facts-income">$119.9K</b><span>dividends per year</span></div><div><b>84K+</b><span>followers on X</span></div></div>
     </section>
 
-    <section class="sec">
-        <div class="sec-h"><h2>How I pick what goes in here</h2></div>
-        <div class="rules">
-            <div class="rule"><span class="n">01</span><b>Total return over yield</b><p>A 40% yield means nothing if the price keeps sinking. I check total return first.</p></div>
-            <div class="rule"><span class="n">02</span><b>Watch for price decay</b><p>If a fund's price keeps falling, part of the payout is your own money coming back.</p></div>
-            <div class="rule"><span class="n">03</span><b>Mix steady and high yield</b><p>Most of my income comes from 3 to 20% yielders, with a few ultra high yield and growth names.</p></div>
-        </div>
-    </section>
 
     <div class="sq-grid" id="sqBottom" aria-label="Sponsors"></div>
 
@@ -353,11 +371,11 @@
         <details><summary>How often is the portfolio updated?</summary><p>The holdings come straight from my portfolio spreadsheet and are updated often, usually weekly. Prices and yields can lag, so double check before you act on anything.</p></details>
         <details><summary>How do I see all of the holdings?</summary><p>The first 10 holdings are public. Enter your email and confirm it to unlock every holding with share counts, cost basis and the income each one pays. It's free.</p></details>
         <details><summary>Is this financial advice?</summary><p>No. This is my personal portfolio, shared for educational and entertainment purposes. Nothing here is a buy or sell signal. Always do your own research.</p></details>
-        <details><summary>Can my brand sponsor this site?</summary><p>Yes. There are 8 square sponsor spots on every page. See <a href="https://topdividendetfs.com/advertise" target="_blank" rel="noopener" style="text-decoration:underline">advertising options</a> or email Business@TopDividendETFs.com</p></details>
+        <details><summary>Can my brand sponsor this site?</summary><p>Yes. There are 8 square sponsor spots on every page for $99 a month each, cancel anytime. <a href="https://buy.stripe.com/fZu14o1g95ym5HVeFa1Fe0s" target="_blank" rel="noopener" style="text-decoration:underline">Grab an open spot here</a>, then send your logo and link to Business@TopDividendETFs.com</p></details>
     </section>
 
     <footer>
-        <nav><a href="/about.html">About</a><a href="/links.html">Links</a><a href="/terms-of-use.html">Terms of Use</a><a href="/privacy.html">Privacy Policy</a><a href="https://topdividendetfs.com/advertise" target="_blank" rel="noopener">Advertise</a><a href="mailto:Business@TopDividendETFs.com">Contact</a></nav>
+        <nav><a href="/about.html">About</a><a href="/links.html">Links</a><a href="/terms-of-use.html">Terms of Use</a><a href="/privacy.html">Privacy Policy</a><a href="https://buy.stripe.com/fZu14o1g95ym5HVeFa1Fe0s" target="_blank" rel="noopener">Advertise ($99/mo)</a><a href="mailto:Business@TopDividendETFs.com">Contact</a></nav>
         <p><b>Disclaimer:</b> DevotedDividend.com is for educational and entertainment purposes only. Holdings are updated often but can be inaccurate or delayed. Investing carries risk, including loss of principal. Nothing here is financial advice or a buy or sell signal.</p>
         <p><b>Affiliate disclosure:</b> Some links are current or previous sponsors or affiliate links. I may earn a commission at no extra cost to you.</p>
         <p>Last updated: <span id="last-update"></span></p>
@@ -378,14 +396,14 @@ const SPONSORS = [
   { name: 'My Dividend Guide', tag: 'My step-by-step guide, beginner to advanced', cta: 'Get the guide →', url: 'https://dividendempire2000.gumroad.com/l/DividendInvestingg?layout=profile', logo: '/img/dd-logo.png', theme: 't-dg' },
   null, null
 ];
-const OPEN_URL = 'https://topdividendetfs.com/advertise';
+const OPEN_URL = 'https://buy.stripe.com/fZu14o1g95ym5HVeFa1Fe0s';
 const openLeft = SPONSORS.filter(s => !s).length;
 function adHTML(s) {
-  if (!s) return `<a class="ad open" href="${OPEN_URL}" target="_blank" rel="noopener"><span class="ic">📣</span><b>Advertise here</b><span>${openLeft}/8 spots left</span></a>`;
+  if (!s) return `<a class="ad open" href="${OPEN_URL}" target="_blank" rel="noopener" data-sponsor="Advertise ($99 checkout)"><span class="ic">📣</span><b>Your brand here</b><span class="price">$99/mo</span><span>${openLeft}/8 spots left · cancel anytime</span><em>Get this spot →</em></a>`;
   return `<a class="ad ${s.theme}" href="${s.url}" target="_blank" rel="sponsored noopener" data-sponsor="${s.name}"><span class="lbl">Ad</span><img src="${s.logo}" alt="${s.name} logo" width="44" height="44" loading="lazy"><b>${s.name}</b><span>${s.tag}</span><em>${s.cta}</em></a>`;
 }
 function pillHTML(s) {
-  if (!s) return `<a href="${OPEN_URL}" target="_blank" rel="noopener" style="border-style:dashed;border-color:#C9CCC9;color:#8D928F">📣 Advertise here</a>`;
+  if (!s) return `<a href="${OPEN_URL}" target="_blank" rel="noopener" data-sponsor="Advertise ($99 checkout)" style="border-style:dashed;border-color:#C9CCC9;color:#555B57">📣 Your brand here · $99/mo</a>`;
   return `<a class="${s.theme}" href="${s.url}" target="_blank" rel="sponsored noopener" data-sponsor="${s.name}"><img src="${s.logo}" alt="" width="24" height="24">${s.name}</a>`;
 }
 document.getElementById('railL').innerHTML = SPONSORS.slice(0, 4).map(adHTML).join('');
@@ -434,23 +452,6 @@ function renderTable(raw) {
   document.getElementById('holding-count').textContent = total;
   const yCol = headers.find(h => /dividend yield/i.test(h)) || headers[5];
   const pCol = headers.find(h => /closing price|price/i.test(h)) || headers[4];
-
-  /* overall yield (income-weighted) for the calculator and projection */
-  const iCol = headers[7];
-  let inc = 0, val = 0;
-  data.forEach(r => { const a = num(r[iCol]), y = num(r[yCol]); if (a > 0 && y > 0) { inc += a; val += a / (y / 100); } });
-  if (val > 0) { PORT_YIELD = inc / val; document.getElementById('py').textContent = '~' + (PORT_YIELD * 100).toFixed(1) + '%'; calc(); drawProj(); }
-
-  /* preview cards: the public first 10, highest yield first */
-  const pub = data.slice(0, DD_PREVIEW);
-  const top8 = pub.slice().sort((a, b) => num(b[yCol]) - num(a[yCol])).slice(0, 8);
-  document.getElementById('cards').innerHTML = top8.map((r, i) => {
-    const t = String(r[headers[0]]).trim(), y = num(r[yCol]), c = catOf(y);
-    const lab = c === 'ultra' ? 'ULTRA' : c === 'high' ? 'HIGH YIELD' : 'GROWTH';
-    return `<a class="hc" href="#holdings" data-q="${t}"><span class="flag f-${c}">${lab}</span><div class="top"><span class="tk" style="background:${COLORS[i % COLORS.length]}">${t.slice(0, 4)}</span><div class="nm"><b>$${t}</b><small>${r[headers[1]] || ''}</small></div></div>
-      <div class="row3"><div><span>Price</span><b>${r[pCol] || '—'}</b></div><div><span>Yield</span><b style="color:var(--green3)">${isNaN(y) ? '—' : y.toFixed(2) + '%'}</b></div><div><span>Type</span><b>${c === 'ultra' ? '20%+' : c === 'high' ? '3–20%' : '<3%'}</b></div></div></a>`;
-  }).join('');
-  document.querySelectorAll('.hc[data-q]').forEach(a => a.addEventListener('click', () => { const s = document.getElementById('search-input'); s.value = a.dataset.q; s.dispatchEvent(new Event('input')); }));
 
   const locked = !ddIsUnlocked();
   if (locked) data = ddPreviewRows(data, headers);
@@ -506,12 +507,13 @@ function ddRenderGate(wrapper, headers, total) {
     <div class="dd-preview-note">Showing ${DD_PREVIEW} of ${total} holdings. Share counts, cost basis and income are hidden.</div>
     <div class="dd-gate"><table aria-hidden="true"><tbody>${rows}</tbody></table>
       <div class="dd-gate-card" id="dd-gate-card"><div class="dd-lock">🔒</div>
-        <h3>See my <span>entire portfolio</span>, free</h3>
+        <h3>Unlock my <span>entire portfolio</span></h3>
         <p class="dd-sub">Unlock all ${total} holdings${hidden ? ' (' + hidden + ' more)' : ''} with share counts, cost basis and the income each one pays me. Updated weekly.</p>
+        <div class="dd-perks"><span>✓ All ${total} holdings</span><span>✓ Exact share counts</span><span>✓ Income per position</span><span>✓ 100% free</span></div>
         <form class="dd-gate-form" id="dd-gate-form" novalidate>
           <input type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required>
           <span style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
-          <button type="submit">Unlock my holdings</button>
+          <button type="submit">🔓 Unlock my holdings</button>
         </form>
         <div class="dd-gate-err" id="dd-gate-err" role="alert"></div>
         <div class="dd-gate-fine">Free. Confirm your email to unlock. Unsubscribe anytime.</div>
@@ -545,11 +547,19 @@ function ddSubmit(e) {
     })
     .catch(() => { btn.disabled = false; btn.textContent = 'Unlock my holdings'; err.textContent = 'Something went wrong. Please try again.'; });
 }
-document.getElementById('hero-unlock').addEventListener('click', () => setTimeout(() => { const i = document.querySelector('#dd-gate-form input[type=email]'); if (i) i.focus({ preventScroll: true }); }, 600));
+document.getElementById('hero-unlock').addEventListener('click', e => { const g = document.getElementById('dd-gate-card'); if (!g) return; e.preventDefault(); g.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => { const i = document.querySelector('#dd-gate-form input[type=email]'); if (i) i.focus({ preventScroll: true }); }, 700); });
 
 /* ===== Stats ===== */
 function fmtK(v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? '$' + (v / 1e3).toFixed(1) + 'K' : v >= 1e3 ? '$' + (v / 1e3).toFixed(2) + 'K' : '$' + v.toFixed(2); }
-function countUp(el, to) { const t0 = performance.now(); (function s(t) { const k = Math.min(1, (t - t0) / 1100), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = fmtK(v); if (k < 1) requestAnimationFrame(s); })(t0); }
+function money(v, dp) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }); }
+function countUp(el, to, dp, ms) { const t0 = performance.now(); (function s(t) { const k = Math.min(1, (t - t0) / (ms || 1200)), v = to * (1 - Math.pow(1 - k, 4)); el.textContent = money(v, dp || 0); if (k < 1) requestAnimationFrame(s); })(t0); }
+function startTicker(annual) {
+  const perMs = annual / (365.25 * 24 * 3600 * 1000), start = Date.now();
+  const pg = document.getElementById('tick-page'), td = document.getElementById('tick-today');
+  function nyMidnight() { const now = new Date(), ny = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' })); return now - (ny.getHours() * 3600e3 + ny.getMinutes() * 60e3 + ny.getSeconds() * 1e3 + ny.getMilliseconds()); }
+  const mid = nyMidnight();
+  (function loop() { const now = Date.now(); pg.textContent = money((now - start) * perMs, 4); td.textContent = money((now - mid) * perMs, 2); requestAnimationFrame(loop); })();
+}
 function updateStats(data) {
   if (!data || !data.length) return;
   const headers = Object.keys(data[0]);
@@ -560,16 +570,13 @@ function updateStats(data) {
   }
   if (!total) return;
   ANNUAL = total;
-  countUp(document.getElementById('annual-income'), total);
-  countUp(document.getElementById('monthly-income'), total / 12);
-  countUp(document.getElementById('weekly-income'), total / 52);
+  countUp(document.getElementById('annual-income'), total, 0, 1800);
+  countUp(document.getElementById('monthly-income'), total / 12, 0, 1500);
+  countUp(document.getElementById('weekly-income'), total / 52, 0, 1300);
+  countUp(document.getElementById('daily-income'), total / 365, 0, 1100);
   document.getElementById('lede-income').textContent = fmtK(total) + ' a year';
   document.getElementById('facts-income').textContent = fmtK(total);
-  const mo = total / 12, pct = Math.min(100, mo / 10000 * 100);
-  document.getElementById('goal-now').textContent = '$' + Math.round(mo).toLocaleString() + '/mo';
-  document.getElementById('goal-pct').textContent = pct.toFixed(1) + '%';
-  setTimeout(() => document.getElementById('goal').style.width = pct + '%', 120);
-  drawProj();
+  startTicker(total);
 }
 
 /* ===== Filters, search, sort ===== */
@@ -597,44 +604,6 @@ function setupFilters() {
   apply();
 }
 function showError(m) { document.getElementById('table-wrapper').innerHTML = `<div class="loading" style="color:var(--red)">${m}</div>`; }
-
-/* ===== Calculator ===== */
-function calc() {
-  const a = +document.getElementById('amt').value, y = a * PORT_YIELD;
-  document.getElementById('amtv').textContent = '$' + a.toLocaleString();
-  document.getElementById('oy').textContent = '$' + Math.round(y).toLocaleString();
-  document.getElementById('om').textContent = '$' + Math.round(y / 12).toLocaleString();
-  document.getElementById('ow').textContent = '$' + Math.round(y / 52).toLocaleString();
-}
-document.getElementById('amt').addEventListener('input', calc); calc();
-
-/* ===== Income projection chart ===== */
-let YRS = 5;
-function drawProj() {
-  if (!ANNUAL) return;
-  const box = document.getElementById('cbox'), sv = document.getElementById('csvg');
-  const W = Math.max(300, box.clientWidth || 600), H = W < 520 ? 200 : 230, L = 52, R = 10, T = 12, B = 24;
-  sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const n = YRS * 12, pts = []; for (let m = 0; m <= n; m++) pts.push(ANNUAL * Math.pow(1 + PORT_YIELD / 12, m));
-  const mn = ANNUAL * .96, mx = pts[n] * 1.04, x = i => L + (W - L - R) * i / n, y = v => T + (H - T - B) * (1 - (v - mn) / (mx - mn));
-  let g = '<defs><linearGradient id="fg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2FB67C" stop-opacity=".32"/><stop offset="1" stop-color="#2FB67C" stop-opacity="0"/></linearGradient></defs>';
-  for (let k = 0; k <= 4; k++) { const v = mn + (mx - mn) * k / 4; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#EFEFEC"/><text x="${L - 7}" y="${y(v) + 4}" text-anchor="end" font-size="10.5" fill="#8D928F">$${Math.round(v / 1000)}K</text>`; }
-  const step = YRS <= 1 ? 3 : YRS <= 5 ? 12 : YRS <= 10 ? 24 : 60;
-  for (let i = 0; i <= n; i += step) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === n ? 'end' : 'middle'}" font-size="10.5" fill="#8D928F">${i === 0 ? 'Today' : '+' + (i >= 12 ? i / 12 + 'y' : i + 'mo')}</text>`;
-  const d = pts.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1)).join('');
-  g += `<path d="${d}L${x(n)},${H - B}L${L},${H - B}Z" fill="url(#fg)"/><path d="${d}" fill="none" stroke="#1C6B4A" stroke-width="2.4"/><line id="cx" y1="${T}" y2="${H - B}" stroke="#141815" stroke-opacity=".2" display="none"/><circle id="cd" r="5" fill="#1C6B4A" stroke="#fff" stroke-width="2" display="none"/><rect id="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/>`;
-  sv.innerHTML = g;
-  const tip = document.getElementById('ctip'), hit = sv.querySelector('#hit');
-  const mv = e => { const r = sv.getBoundingClientRect(), cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left, i = Math.max(0, Math.min(n, Math.round((cx * W / r.width - L) / (W - L - R) * n))), v = pts[i];
-    const l = sv.querySelector('#cx'); l.setAttribute('x1', x(i)); l.setAttribute('x2', x(i)); l.removeAttribute('display');
-    const c = sv.querySelector('#cd'); c.setAttribute('cx', x(i)); c.setAttribute('cy', y(v)); c.removeAttribute('display');
-    tip.innerHTML = '$' + Math.round(v).toLocaleString() + ' / yr<small>' + (i === 0 ? 'Today' : 'In ' + (i >= 12 ? (i / 12).toFixed(1) + ' years' : i + ' months')) + ' · $' + Math.round(v / 12).toLocaleString() + '/mo</small>';
-    tip.style.display = 'block'; tip.style.left = Math.min(Math.max(x(i) * r.width / W, 70), r.width - 70) + 'px'; tip.style.top = (y(v) * r.height / H) + 'px'; };
-  hit.addEventListener('mousemove', mv); hit.addEventListener('touchmove', mv, { passive: true });
-  hit.addEventListener('mouseleave', () => { tip.style.display = 'none'; sv.querySelector('#cx').setAttribute('display', 'none'); sv.querySelector('#cd').setAttribute('display', 'none'); });
-}
-document.querySelectorAll('#yrs button').forEach(b => b.onclick = () => { document.querySelectorAll('#yrs button').forEach(x => x.classList.remove('on')); b.classList.add('on'); YRS = +b.dataset.y; drawProj(); });
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawProj, 150); });
 
 loadHoldings();
 </script>
