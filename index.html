@@ -376,7 +376,7 @@
     <div class="cta-row">
         <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search-input" placeholder='Search my holdings, e.g. "JEPI"' aria-label="Search holdings"></label>
     </div>
-    <nav class="mini-nav"><a href="#holdings">Portfolio</a><i>·</i><a href="#income">Income</a><i>·</i><a href="#story">My story</a><i>·</i><a href="#tools">Tools</a><i>·</i><a href="https://x.com/DevotedDividend" target="_blank" rel="noopener">X</a><i>·</i><a href="https://buy.stripe.com/fZu14o1g95ym5HVeFa1Fe0s" target="_blank" rel="noopener">Advertise ($99/mo)</a></nav>
+    <nav class="mini-nav"><a href="#holdings">Portfolio</a><i>·</i><a href="#income">Income</a><i>·</i><a href="#story">My story</a><i>·</i><a href="#tools">Tools</a><i>·</i><a href="https://x.com/DevotedDividend" target="_blank" rel="noopener">X</a><i>·</i><a href="/advertise">Advertise ($99/mo)</a></nav>
 
 
     <div class="sq-grid" id="sqTop" aria-label="Sponsors"></div>
@@ -448,11 +448,11 @@
         <details><summary>How often is the portfolio updated?</summary><p>The holdings come straight from my portfolio spreadsheet and are updated often, usually weekly. Prices and yields can lag, so double check before you act on anything.</p></details>
         <details><summary>How do I see all of the holdings?</summary><p>The first 5 holdings are public. Enter your email and confirm it to unlock every holding with share counts, cost basis and the income each one pays. It's free.</p></details>
         <details><summary>Is this financial advice?</summary><p>No. This is my personal portfolio, shared for educational and entertainment purposes. Nothing here is a buy or sell signal. Always do your own research.</p></details>
-        <details><summary>Can my brand sponsor this site?</summary><p>Yes. There are 8 square sponsor spots on every page for $99 a month each, cancel anytime. <a href="https://buy.stripe.com/fZu14o1g95ym5HVeFa1Fe0s" target="_blank" rel="noopener" style="text-decoration:underline">Grab an open spot here</a>, then send your logo and link to Business@TopDividendETFs.com</p></details>
+        <details><summary>Can my brand sponsor this site?</summary><p>Yes. There are 8 square sponsor spots on every page for $99 a month each, cancel anytime. <a href="/advertise" style="text-decoration:underline">See how it works and grab an open spot here</a></p></details>
     </section>
 
     <footer>
-        <nav><a href="/about.html">About</a><a href="/links.html">Links</a><a href="/terms-of-use.html">Terms of Use</a><a href="/privacy.html">Privacy Policy</a><a href="https://buy.stripe.com/fZu14o1g95ym5HVeFa1Fe0s" target="_blank" rel="noopener">Advertise ($99/mo)</a><a href="mailto:Business@TopDividendETFs.com">Contact</a></nav>
+        <nav><a href="/about.html">About</a><a href="/links.html">Links</a><a href="/terms-of-use.html">Terms of Use</a><a href="/privacy.html">Privacy Policy</a><a href="/advertise">Advertise ($99/mo)</a><a href="mailto:Business@TopDividendETFs.com">Contact</a></nav>
         <p><b>Disclaimer:</b> DevotedDividend.com is for educational and entertainment purposes only. Holdings are updated often but can be inaccurate or delayed. Investing carries risk, including loss of principal. Nothing here is financial advice or a buy or sell signal.</p>
         <p><b>Affiliate disclosure:</b> Some links are current or previous sponsors or affiliate links. I may earn a commission at no extra cost to you.</p>
         <p>Last updated: <span id="last-update"></span></p>
@@ -472,14 +472,14 @@ const SPONSORS = [
   { name: 'My Dividend Guide', tag: 'My step-by-step guide, beginner to advanced', cta: 'Get the guide →', url: 'https://dividendempire2000.gumroad.com/l/DividendInvestingg?layout=profile', logo: '/img/dd-logo.png', theme: 't-dg' },
   null, null, null
 ];
-const OPEN_URL = 'https://buy.stripe.com/fZu14o1g95ym5HVeFa1Fe0s';
+const OPEN_URL = '/advertise';
 const openLeft = SPONSORS.filter(s => !s).length;
 function adHTML(s) {
-  if (!s) return `<a class="ad open" href="${OPEN_URL}" target="_blank" rel="noopener" data-sponsor="Advertise ($99 checkout)"><span class="ic">📣</span><b>Your brand here</b><span class="price">$99/mo</span><span>${openLeft}/8 spots left · cancel anytime</span><em>Get this spot →</em></a>`;
+  if (!s) return `<a class="ad open" href="${OPEN_URL}" data-sponsor="Advertise (open spot)"><span class="ic">📣</span><b>Your brand here</b><span class="price">$99/mo</span><span>${openLeft}/8 spots left · cancel anytime</span><em>Get this spot →</em></a>`;
   return `<a class="ad ${s.theme}" href="${s.url}" target="_blank" rel="sponsored noopener" data-sponsor="${s.name}"><span class="lbl">Ad</span><img src="${s.logo}" alt="${s.name} logo" width="44" height="44" loading="lazy"><b>${s.name}</b><span>${s.tag}</span><em>${s.cta}</em></a>`;
 }
 function pillHTML(s) {
-  if (!s) return `<a href="${OPEN_URL}" target="_blank" rel="noopener" data-sponsor="Advertise ($99 checkout)" style="border-style:dashed;border-color:#C9CCC9;color:#555B57">📣 Your brand here · $99/mo</a>`;
+  if (!s) return `<a href="${OPEN_URL}" data-sponsor="Advertise (open spot)" style="border-style:dashed;border-color:#C9CCC9;color:#555B57">📣 Your brand here · $99/mo</a>`;
   return `<a class="${s.theme}" href="${s.url}" target="_blank" rel="sponsored noopener" data-sponsor="${s.name}"><img src="${s.logo}" alt="" width="24" height="24">${s.name}</a>`;
 }
 document.getElementById('railL').innerHTML = SPONSORS.slice(0, 4).map(adHTML).join('');
