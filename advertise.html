@@ -117,7 +117,8 @@ section{padding:64px 0 0}
 /* real shots */
 .shots{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:18px;align-items:start}
 .shot{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 20px 50px rgba(15,61,46,.08)}
-.shot img{width:100%;border-radius:10px;display:block}
+.shot img{width:100%;height:auto;border-radius:10px;display:block}
+.shot.phoneshot{max-width:300px;justify-self:center;width:100%}
 .shot p{font-size:12.5px;color:var(--ink2);margin:10px 4px 2px}
 .shot p b{color:var(--ink)}
 
@@ -222,7 +223,7 @@ footer a{color:var(--ink2);text-decoration:underline}
     <div class="sh"><div class="k">The real thing</div><h2>Here's where you'll show up</h2><p>Real screenshots of the live site. The glowing gold spots are open right now.</p></div>
     <div class="shots">
       <div class="shot"><img src="/img/adv-desktop.jpg" alt="DevotedDividend.com on desktop with open sponsor spots highlighted" loading="lazy" width="1440" height="860"><p><b>Desktop:</b> 4 spots down each side, fixed in place, so they stay on screen the whole time someone scrolls through my portfolio.</p></div>
-      <div class="shot"><img src="/img/adv-mobile.jpg" alt="DevotedDividend.com on mobile with sponsor bars" loading="lazy" width="585" height="996"><p><b>Mobile:</b> a scrolling sponsor bar at the top and bottom, plus square tiles between sections.</p></div>
+      <div class="shot phoneshot"><img src="/img/adv-mobile.jpg" alt="DevotedDividend.com on mobile with sponsor bars" loading="lazy" width="585" height="996"><p><b>Mobile:</b> a scrolling sponsor bar at the top and bottom, plus square tiles between sections.</p></div>
     </div>
   </section>
 
