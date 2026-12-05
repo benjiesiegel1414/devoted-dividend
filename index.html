@@ -1,14 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- ===== CRITICAL META FIRST (crawlers read a limited byte budget) ===== -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dividend Portfolio | Investment Dashboard</title>
     <meta name="description" content="Real-time dividend income tracker. See all my dividend holdings for FREE! Updated frequently.">
     <link rel="canonical" href="https://devoteddividend.com/">
 
-    <!-- Open Graph / Social Media Preview -->
     <meta property="og:site_name" content="Devoted Dividend">
     <meta property="og:title" content="Devoted Dividend's Portfolio Dashboard">
     <meta property="og:description" content="Real-time dividend income tracker. See all my dividend holdings for FREE! Updated frequently.">
@@ -19,1542 +17,626 @@
     <meta property="og:image:alt" content="Devoted Dividend portfolio dashboard preview">
     <meta property="og:url" content="https://devoteddividend.com/">
     <meta property="og:type" content="website">
-
-    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@DevotedDividend">
     <meta name="twitter:creator" content="@DevotedDividend">
     <meta name="twitter:title" content="Devoted Dividend's Portfolio Dashboard">
-    <meta name="twitter:description" content="Live dividend tracker • Holdings & income estimates • Powered by Google Sheets">
+    <meta name="twitter:description" content="Live dividend tracker • Holdings & income estimates • Updated weekly">
     <meta name="twitter:image" content="https://devoteddividend.com/media1.png">
     <meta name="twitter:image:alt" content="Devoted Dividend portfolio dashboard preview">
 
-    <!-- Favicons -->
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0a0e1a">
+    <meta name="theme-color" content="#F6F6F4">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- ===== SCRIPTS AFTER META ===== -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9929351005136304"
-         crossorigin="anonymous"></script>
-    <!-- Google tag (gtag.js) -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9929351005136304" crossorigin="anonymous"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-EW2K29YM10"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EW2K29YM10');</script>
 
-      gtag('config', 'G-EW2K29YM10');
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"How long has Devoted Dividend been dividend investing?","acceptedAnswer":{"@type":"Answer","text":"About 11 years. I became financially free at 31 through dividend investing and now live off the income my portfolio pays."}},
+      {"@type":"Question","name":"How often is the portfolio updated?","acceptedAnswer":{"@type":"Answer","text":"The holdings are pulled from my portfolio spreadsheet and updated often, usually weekly. Prices and yields can lag, so always double check before you act on anything."}},
+      {"@type":"Question","name":"How do I see all of the holdings?","acceptedAnswer":{"@type":"Answer","text":"The first 10 holdings are public. Enter your email and confirm it to unlock every holding with share counts, cost basis and the income each one pays. It is free."}},
+      {"@type":"Question","name":"Is this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. This is my personal portfolio shared for educational and entertainment purposes. Nothing here is a buy or sell signal. Always do your own research."}}
+    ]}
     </script>
 
     <style>
-        :root {
-            --bg-primary: #0a0e1a;
-            --bg-secondary: #0f1420;
-            --bg-tertiary: #141927;
-            --accent-primary: #00ff88;
-            --accent-secondary: #0088ff;
-            --accent-danger: #ff4466;
-            --text-primary: #e8eaf0;
-            --text-secondary: #9ba3b4;
-            --text-muted: #6b7280;
-            --border-color: #1f2937;
-            --card-bg: rgba(20, 25, 39, 0.6);
-            --glow-green: rgba(0, 255, 136, 0.15);
-            --glow-blue: rgba(0, 136, 255, 0.15);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'JetBrains Mono', monospace;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-            position: relative;
-            overscroll-behavior-y: none;
-            padding-bottom: 110px; /* Space for sticky banner */
-        }
-
-        /* Animated Background Grid */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: gridMove 20s linear infinite;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        @keyframes gridMove {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
-        }
-
-        /* Gradient Orbs */
-        .orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(100px);
-            opacity: 0.15;
-            pointer-events: none;
-            z-index: 1;
-            animation: float 20s ease-in-out infinite;
-        }
-
-        .orb-1 {
-            width: 500px;
-            height: 500px;
-            background: var(--accent-primary);
-            top: -250px;
-            right: -250px;
-            animation-delay: 0s;
-        }
-
-        .orb-2 {
-            width: 400px;
-            height: 400px;
-            background: var(--accent-secondary);
-            bottom: -200px;
-            left: -200px;
-            animation-delay: 5s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(30px, -30px) scale(1.1); }
-            66% { transform: translate(-20px, 20px) scale(0.9); }
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Header */
-        header {
-            padding: 3rem 0 2rem;
-            border-bottom: 1px solid var(--border-color);
-            backdrop-filter: blur(10px);
-            background: rgba(10, 14, 26, 0.8);
-        }
-
-        h1 {
-            font-family: 'Crimson Pro', serif;
-            font-size: 3rem;
-            font-weight: 700;
-            color: white;
-            letter-spacing: -0.02em;
-            text-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
-        }
-
-        .header-logo {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1.5rem;
-        }
-
-        .logo-img {
-            height: 80px;
-            width: auto;
-            filter: drop-shadow(0 0 20px rgba(0, 255, 136, 0.3));
-            animation: logoFloat 3s ease-in-out infinite;
-        }
-
-        @keyframes logoFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
-        }
-
-        /* === STICKY PRO BANNER STYLES === */
-        .sticky-pro {
-            position: fixed; bottom: 0; left: 0; width: 100%; z-index: 9000;
-            background: linear-gradient(90deg, #120d02 0%, #0a0e1a 35%, #0a0e1a 65%, #120d02 100%);
-            border-top: 2px solid #f5b942;
-            box-shadow: 0 -6px 40px rgba(245, 185, 66, 0.28);
-            transform: translateY(100%);
-            animation: slideUpBar 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.5s forwards;
-        }
-        @keyframes slideUpBar { to { transform: translateY(0); } }
-        .sticky-pro::before {
-            content: ""; position: absolute; inset: 0; pointer-events: none;
-            background: linear-gradient(110deg, transparent 30%, rgba(245,185,66,0.10) 50%, transparent 70%);
-            background-size: 250% 100%; animation: proSheen 4.5s ease-in-out infinite;
-        }
-        @keyframes proSheen { 0% { background-position: 150% 0; } 100% { background-position: -100% 0; } }
-        .sticky-pro-link {
-            position: relative; max-width: 1400px; margin: 0 auto; padding: 0.95rem 3.4rem 0.95rem 2rem;
-            display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
-            text-decoration: none; color: inherit; cursor: pointer;
-        }
-        .sticky-pro-left { display: flex; align-items: center; gap: 1rem; flex: 1; min-width: 0; }
-        .pro-badge {
-            flex-shrink: 0; padding: 0.55rem 0.85rem; border-radius: 9px;
-            background: linear-gradient(135deg, #ffd978, #f5b942 55%, #d9901f);
-            color: #1a1204; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1.1rem;
-            letter-spacing: 0.06em; box-shadow: 0 0 18px rgba(245, 185, 66, 0.55);
-        }
-        .sticky-pro-text { min-width: 0; }
-        .sticky-pro-text .headline {
-            font-family: 'Crimson Pro', serif; font-size: 1.4rem; font-weight: 700; color: #fff; line-height: 1.2;
-        }
-        .sticky-pro-text .headline em { font-style: normal; color: #f5b942; }
-        .sticky-pro-text .sub {
-            font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px;
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .sticky-pro-text .sub b { color: var(--accent-primary); font-weight: 700; }
-        .sticky-pro-cta {
-            display: inline-flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
-            padding: 0.9rem 1.75rem; border-radius: 10px;
-            background: linear-gradient(135deg, #ffd978, #f5b942 55%, #e59a22);
-            color: #1a1204; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1.1rem;
-            white-space: nowrap; box-shadow: 0 4px 22px rgba(245, 185, 66, 0.5);
-            animation: proPulse 2.2s ease-in-out infinite; transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .sticky-pro-cta .arrow { transition: transform 0.2s ease; }
-        .sticky-pro-link:hover .sticky-pro-cta { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 34px rgba(245, 185, 66, 0.65); animation: none; }
-        .sticky-pro-link:hover .sticky-pro-cta .arrow { transform: translateX(4px); }
-        @keyframes proPulse {
-            0%, 100% { box-shadow: 0 4px 22px rgba(245,185,66,0.5), 0 0 0 0 rgba(245,185,66,0.45); }
-            50% { box-shadow: 0 4px 22px rgba(245,185,66,0.5), 0 0 0 10px rgba(245,185,66,0); }
-        }
-        .sticky-pro-dismiss {
-            position: absolute; right: 0.8rem; top: 50%; transform: translateY(-50%); z-index: 2;
-            background: none; border: none; color: var(--text-muted); font-size: 1.5rem;
-            cursor: pointer; padding: 4px 8px; line-height: 1; transition: color 0.2s ease;
-        }
-        .sticky-pro-dismiss:hover { color: #f5b942; }
-        @media (prefers-reduced-motion: reduce) {
-            .sticky-pro, .sticky-pro::before, .sticky-pro-cta { animation: none; transform: none; }
-        }
-        .hl-short, .cta-short { display: none; }
-        @media (max-width: 900px) { .sticky-pro-text .sub { display: none; } .sticky-pro-text .headline { font-size: 1.25rem; } }
-        @media (max-width: 820px) { .hl-full { display: none; } .hl-short { display: inline; } }
-        @media (max-width: 600px) {
-            .sticky-pro-link { padding: 0.7rem 2.8rem 0.7rem 0.9rem; gap: 0.7rem; }
-            .pro-badge { display: none; }
-            .sticky-pro-text .headline { font-size: 1.15rem; line-height: 1.25; }
-            .hl-full, .cta-full { display: none; }
-            .hl-short, .cta-short { display: inline; }
-            .sticky-pro-cta { padding: 0.75rem 1.1rem; font-size: 1rem; }
-        }
-        /* === END STICKY BANNER STYLES === */
-
-        /* Banner Slots */
-        .banner-slot {
-            margin: 1.5rem 0;
-            padding: 2.5rem 2rem;
-            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(0, 136, 255, 0.05));
-            border: 2px dashed var(--border-color);
-            border-radius: 16px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .banner-slot::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
-            animation: shimmer 3s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { left: -100%; }
-            100% { left: 100%; }
-        }
-
-        .banner-slot:hover {
-            border-color: var(--accent-primary);
-            background: linear-gradient(135deg, rgba(0, 255, 136, 0.08), rgba(0, 136, 255, 0.08));
-            transform: translateY(-3px);
-        }
-
-        .banner-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .banner-title {
-            font-family: 'Crimson Pro', serif;
-            font-size: 1.6rem;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .banner-subtitle {
-            font-size: 1rem;
-            color: var(--text-secondary);
-        }
-
-        .banner-link {
-            color: var(--accent-primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .banner-link:hover {
-            text-decoration: underline;
-            color: var(--accent-secondary);
-        }
-
-        /* Horizontal promo banner grid */
-        .promo-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 1rem;
-            margin: 2rem 0;
-        }
-
-        .promo-banner {
-            padding: 1rem 1.2rem;
-            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(0, 136, 255, 0.05));
-            border: 2px dashed var(--border-color);
-            border-radius: 12px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            min-height: 120px;
-        }
-
-        .promo-banner:hover {
-            border-color: var(--accent-primary);
-            background: linear-gradient(135deg, rgba(0, 255, 136, 0.08), rgba(0, 136, 255, 0.08));
-            transform: translateY(-3px);
-        }
-
-        .promo-banner .banner-title {
-            font-size: 1.4rem;
-            margin-bottom: 0.4rem;
-            line-height: 1.2;
-        }
-
-        .promo-banner .banner-subtitle {
-            font-size: 0.95rem;
-            line-height: 1.3;
-        }
-
-        /* === IMAGE DISPLAY BANNER === */
-        .image-display-banner-wrap {
-            margin: 1.5rem 0;
-            text-align: center;
-        }
-
-        .image-display-banner {
-            border-radius: 16px;
-            overflow: hidden;
-            display: inline-block;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
-        }
-
-        .image-display-banner:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 40px rgba(0, 255, 136, 0.2);
-        }
-
-        .image-display-banner img {
-            display: block;
-            max-width: 100%;
-            height: auto;
-        }
-        /* === END IMAGE DISPLAY BANNER === */
-
-        /* Holdings Table */
-        .holdings-section {
-            margin: 3rem 0;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-        }
-
-        .section-title {
-            font-family: 'Crimson Pro', serif;
-            font-size: 2rem;
-            font-weight: 600;
-        }
-
-        .filters {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .filter-btn {
-            padding: 0.5rem 1rem;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            color: var(--text-secondary);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.875rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .filter-btn:hover, .filter-btn.active {
-            background: var(--accent-primary);
-            color: var(--bg-primary);
-            border-color: var(--accent-primary);
-            box-shadow: 0 4px 16px var(--glow-green);
-        }
-
-        /* Search Bar */
-        .search-container {
-            text-align: center;
-            margin: 2rem 0;
-        }
-
-        .search-bar {
-            max-width: 500px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 1rem 1.5rem;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            color: var(--text-primary);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.95rem;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-        }
-
-        .search-input:focus {
-            outline: none;
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px var(--glow-green);
-        }
-
-        .search-input::placeholder {
-            color: var(--text-muted);
-        }
-
-        /* Dividend Income Stats */
-        .dividend-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-            padding: 0 1rem;
-        }
-
-        .dividend-stat-card {
-            background: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(10px);
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .dividend-stat-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent-primary);
-            box-shadow: 0 8px 32px var(--glow-green);
-        }
-
-        .dividend-stat-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.75rem;
-        }
-
-        .dividend-stat-value {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--accent-primary);
-            font-family: 'Crimson Pro', serif;
-        }
-
-        .dividend-stat-sublabel {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            margin-top: 0.5rem;
-        }
-
-        .table-container {
-            background: var(--card-bg);
-            border-radius: 16px;
-            border: 1px solid var(--border-color);
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        thead {
-            background: var(--bg-secondary);
-            border-bottom: 2px solid var(--border-color);
-        }
-
-        th {
-            padding: 1.25rem 1rem;
-            text-align: left;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            cursor: pointer;
-            user-select: none;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        th:hover {
-            color: var(--accent-primary);
-            background: rgba(0, 255, 136, 0.05);
-        }
-
-        th.sortable::after {
-            content: '⇅';
-            position: absolute;
-            right: 0.5rem;
-            opacity: 0.3;
-            font-size: 0.9rem;
-        }
-
-        th.sort-asc::after {
-            content: '↑';
-            opacity: 1;
-            color: var(--accent-primary);
-        }
-
-        th.sort-desc::after {
-            content: '↓';
-            opacity: 1;
-            color: var(--accent-primary);
-        }
-
-        tbody tr {
-            border-bottom: 1px solid var(--border-color);
-            transition: all 0.3s ease;
-            animation: fadeIn 0.5s ease-out backwards;
-        }
-
-        tbody tr:nth-child(1) { animation-delay: 0.05s; }
-        tbody tr:nth-child(2) { animation-delay: 0.1s; }
-        tbody tr:nth-child(3) { animation-delay: 0.15s; }
-        tbody tr:nth-child(4) { animation-delay: 0.2s; }
-        tbody tr:nth-child(5) { animation-delay: 0.25s; }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        tbody tr:hover {
-            background: rgba(0, 255, 136, 0.03);
-            transform: scale(1.01);
-        }
-
-        td {
-            padding: 1.25rem 1rem;
-            font-size: 0.9rem;
-        }
-
-        .ticker {
-            font-weight: 700;
-            color: var(--accent-primary);
-            font-size: 1rem;
-        }
-
-        .company-name {
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            margin-top: 0.25rem;
-        }
-
-        .positive {
-            color: var(--accent-primary);
-        }
-
-        .negative {
-            color: var(--accent-danger);
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .badge-high {
-            background: rgba(0, 255, 136, 0.15);
-            color: var(--accent-primary);
-            border: 1px solid var(--accent-primary);
-        }
-
-        .badge-medium {
-            background: rgba(0, 136, 255, 0.15);
-            color: var(--accent-secondary);
-            border: 1px solid var(--accent-secondary);
-        }
-
-        .badge-low {
-            background: rgba(255, 68, 102, 0.15);
-            color: var(--accent-danger);
-            border: 1px solid var(--accent-danger);
-        }
-
-        /* Progress Bar */
-        .progress-bar {
-            width: 100%;
-            height: 6px;
-            background: var(--bg-secondary);
-            border-radius: 3px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-            border-radius: 3px;
-            transition: width 1s ease-out;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .progress-fill::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            animation: progressShine 2s infinite;
-        }
-
-        @keyframes progressShine {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-
-        /* Footer */
-        footer {
-            margin-top: 4rem;
-            padding: 2rem 0;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.875rem;
-        }
-
-        /* Loading State */
-        .loading {
-            text-align: center;
-            padding: 3rem;
-            color: var(--text-secondary);
-        }
-
-        .loading-spinner {
-            width: 50px;
-            height: 50px;
-            border: 3px solid var(--border-color);
-            border-top-color: var(--accent-primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 1rem;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* Responsive */
-        @media (max-width: 1200px) {
-            .promo-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        @media (max-width: 900px) {
-            .promo-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 600px) {
-            .promo-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .promo-banner {
-                padding: 0.8rem 1.2rem;
-            }
-
-            .promo-banner .banner-title {
-                font-size: 1.3rem;
-            }
-
-            .promo-banner .banner-subtitle {
-                font-size: 1rem;
-            }
-        }
-
-        /* Tooltip */
-        .tooltip {
-            position: relative;
-            cursor: help;
-        }
-
-        .tooltip::after {
-            content: attr(data-tooltip);
-            position: absolute;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%) translateY(-8px);
-            padding: 0.5rem 1rem;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 0.75rem;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .tooltip:hover::after {
-            opacity: 1;
-        }
-
-        /* Promotion Modal */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(10, 14, 26, 0.88);
-            backdrop-filter: blur(8px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s ease;
-        }
-
-        .modal-overlay.show {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .modal-content {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 2.5rem 2rem;
-            max-width: 420px;
-            width: 90%;
-            position: relative;
-            box-shadow: 0 0 40px var(--glow-green);
-            transform: translateY(30px);
-            transition: transform 0.4s ease;
-        }
-
-        .modal-overlay.show .modal-content {
-            transform: translateY(0);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 12px;
-            right: 16px;
-            background: none;
-            border: none;
-            font-size: 2.2rem;
-            color: var(--text-muted);
-            cursor: pointer;
-            line-height: 1;
-            padding: 0 8px;
-        }
-
-        .modal-close:hover {
-            color: var(--accent-primary);
-        }
-
-        #go-to-etfs {
-            background: var(--accent-primary);
-            color: var(--bg-primary);
-            padding: 0.9rem 1.8rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.2s ease;
-        }
-
-        #go-to-etfs:hover {
-            background: #00e077;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px var(--glow-green);
-        }
-
-        #close-modal-btn {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            padding: 0.9rem 1.8rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1.1rem;
-            transition: all 0.2s ease;
-        }
-
-        #close-modal-btn:hover {
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-    </style>
-    <style>
-        /* ===== Holdings email gate (MailerLite double opt-in) ===== */
-        .dd-blur { filter: blur(6px); user-select: none; pointer-events: none; display: inline-block; }
-        .dd-gate { position: relative; border-top: 1px solid var(--border-color); }
-        .dd-gate table { filter: blur(7px); opacity: .55; pointer-events: none; user-select: none; }
-        .dd-gate-card { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(560px, calc(100% - 24px));
-            background: linear-gradient(160deg, rgba(15,20,32,.97), rgba(10,14,26,.97)); border: 2px solid var(--accent-primary);
-            border-radius: 18px; padding: 28px 26px 22px; text-align: center; box-shadow: 0 0 40px rgba(0,255,136,.18), 0 20px 50px rgba(0,0,0,.5); }
-        .dd-gate-card .dd-lock { font-size: 2rem; line-height: 1; }
-        .dd-gate-card h3 { margin: 10px 0 6px; font-size: clamp(1.35rem, 3.6vw, 1.85rem); font-weight: 800; color: #fff; line-height: 1.2; }
-        .dd-gate-card h3 span { color: var(--accent-primary); }
-        .dd-gate-card p.dd-sub { margin: 0 0 16px; color: var(--text-secondary, #b8c2d6); font-size: .98rem; line-height: 1.5; }
-        .dd-gate-form { display: flex; gap: 8px; flex-wrap: wrap; }
-        .dd-gate-form input { flex: 1 1 220px; min-width: 0; padding: 13px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.18);
-            background: rgba(255,255,255,.06); color: #fff; font-size: 1rem; font-family: inherit; }
-        .dd-gate-form input:focus { outline: 2px solid var(--accent-primary); outline-offset: 1px; }
-        .dd-gate-form button { flex: 0 0 auto; padding: 13px 20px; border: 0; border-radius: 10px; font-weight: 800; font-size: 1rem; cursor: pointer;
-            background: linear-gradient(135deg, var(--accent-primary), #00cc6e); color: #04120b; font-family: inherit; }
-        .dd-gate-form button[disabled] { opacity: .6; cursor: default; }
-        .dd-gate-err { color: #ff8095; font-size: .9rem; margin-top: 8px; min-height: 1em; }
-        .dd-gate-fine { color: var(--text-muted, #7d879c); font-size: .8rem; margin-top: 10px; }
-        .dd-gate-done h3 { color: var(--accent-primary); }
-        .dd-gate-done p { color: #dfe6f3; font-size: 1rem; line-height: 1.55; margin: 6px 0; }
-        .dd-preview-note { text-align: center; color: var(--text-muted, #7d879c); font-size: .85rem; padding: 10px 12px 2px; }
-        @media (max-width: 560px) { .dd-gate-form button { width: 100%; } .dd-gate-card { padding: 22px 16px 18px; } }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{overflow-x:clip}
+    :root{
+      --bg:#F6F6F4;--card:#fff;--line:#E6E6E2;--line2:#EFEFEC;
+      --ink:#141815;--ink2:#555B57;--ink3:#8D928F;
+      --green:#0F3D2E;--green2:#145239;--green3:#1C6B4A;--mint:#2FB67C;--mint-bg:#E7F6EE;
+      --red:#D64545;--gold:#B7862C;
+      --rail:216px;--gap:16px;
+    }
+    body{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font-family:inherit}
+
+    /* ===== Sponsor rails (TrustMRR style) ===== */
+    .rail{position:fixed;top:0;bottom:0;width:var(--rail);padding:16px 0;display:flex;flex-direction:column;gap:14px;z-index:20}
+    .rail.left{left:16px}.rail.right{right:16px}
+    .ad{flex:1 1 0;min-height:0;max-height:var(--rail);border-radius:14px;border:1px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 14px 12px;gap:6px;position:relative;transition:transform .15s ease,box-shadow .15s ease;overflow:hidden}
+    .ad:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,24,21,.08)}
+    .ad img{width:44px;height:44px;border-radius:11px;object-fit:cover;flex-shrink:0}
+    .ad b{font-size:14px;font-weight:700;letter-spacing:-.2px}
+    .ad span{font-size:11.5px;color:var(--ink2);line-height:1.4}
+    .ad em{font-style:normal;font-size:11px;font-weight:700;margin-top:2px}
+    .ad .lbl{position:absolute;top:7px;right:9px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+    .ad.open{background:transparent;border-style:dashed;border-color:#C9CCC9;color:var(--ink3)}
+    .ad.open .ic{font-size:22px;line-height:1}
+    .ad.open b{color:var(--ink2)}
+    .t-sa{background:#EAF1FF;border-color:#CFDCFB}.t-sa em{color:#1D4ED8}
+    .t-fg{background:#EAF6EC;border-color:#CDE8D2}.t-fg em{color:#2F7D3A}
+    .t-it{background:#F2F2F2;border-color:#E0E0E0}.t-it em{color:#111}
+    .t-pro{background:#FFF6DF;border-color:#F3E3B5}.t-pro em{color:#9A6B00}
+    .t-tdt{background:#E9F3EE;border-color:#CFE4D8}.t-tdt em{color:var(--green3)}
+    .t-dg{background:#F1ECFB;border-color:#DDD3F4}.t-dg em{color:#6B3FC4}
+    .mq{display:none}
+    .sq-grid{display:none}
+
+    /* ===== Center column ===== */
+    .wrap{max-width:944px;margin:0 auto;padding:0 20px 60px}
+    .brand{display:flex;align-items:center;justify-content:center;gap:10px;padding:34px 0 0;font-weight:700;font-size:20px;color:var(--ink2);letter-spacing:-.3px}
+    .brand img{width:34px;height:34px;border-radius:50%}
+    h1{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-1.5px;line-height:1.12;text-align:center;margin:18px auto 14px;max-width:820px}
+    h1 .g{color:var(--green3)}
+    .lede{text-align:center;color:var(--ink2);font-size:15px;max-width:640px;margin:0 auto}
+    .lede u{text-decoration-color:#A9B0AC;text-underline-offset:3px}
+    .cta-row{display:flex;gap:10px;justify-content:center;margin:26px auto 14px;max-width:560px}
+    .search{flex:1;display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 13px;height:44px;color:var(--ink3)}
+    .search input{border:0;outline:0;background:transparent;width:100%;font-size:14px;color:var(--ink)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:10px;background:var(--green);color:#fff;font-weight:700;font-size:14px;border:0;cursor:pointer;white-space:nowrap}
+    .btn:hover{background:#0A2C21}
+    .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+    .mini-nav{display:flex;justify-content:center;gap:8px;color:var(--ink3);font-size:13.5px;flex-wrap:wrap}
+    .mini-nav a{color:var(--ink2)}.mini-nav a:hover{color:var(--ink)}
+    .mini-nav i{font-style:normal;color:#C4C8C5}
+
+    .sec{margin-top:46px}
+    .sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+    .sec-h h2{font-size:15px;font-weight:600;color:var(--ink2)}
+    .sec-h a{font-size:13px;color:var(--ink3)}
+    .sec-h a:hover{color:var(--ink)}
+
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+    .st .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+    .st .v{font-size:24px;font-weight:800;letter-spacing:-.8px;margin-top:2px}
+    .st .v.g{color:var(--green3)}
+    .st .s{font-size:12px;color:var(--ink3)}
+    .st .tag{position:absolute;top:0;right:12px;background:#FFF2C7;color:#8A6100;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:0 0 7px 7px;letter-spacing:.04em}
+
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .hc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;position:relative;transition:border-color .15s}
+    .hc:hover{border-color:var(--green3)}
+    .hc .top{display:flex;align-items:center;gap:10px}
+    .tk{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:11px;color:#fff;flex-shrink:0;letter-spacing:-.3px}
+    .hc .nm{min-width:0}.hc .nm b{display:block;font-size:14px}.hc .nm small{display:block;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .hc .row3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;text-align:center}
+    .hc .row3 div span{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+    .hc .row3 div b{font-size:14px}
+    .hc .flag{position:absolute;top:0;right:12px;font-size:10px;font-weight:700;padding:3px 7px;border-radius:0 0 7px 7px;letter-spacing:.04em}
+    .f-ultra{background:#FDE7E7;color:#B42318}.f-high{background:var(--mint-bg);color:var(--green3)}.f-growth{background:#E8EEFF;color:#3046A8}
+
+    /* holdings table */
+    .board{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+    .board-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+    .board-h h3{font-size:17px;font-weight:700}
+    .pills{display:flex;gap:6px;flex-wrap:wrap}
+    .pill{height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:12.5px;font-weight:600;cursor:pointer}
+    .pill.active{background:var(--green);border-color:var(--green);color:#fff}
+    .tw{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th{font-size:11px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;text-align:right;padding:11px 14px;border-bottom:1px solid var(--line2);white-space:nowrap;cursor:pointer;user-select:none}
+    th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+    th.sort-asc::after{content:' ▲';color:var(--green3)}th.sort-desc::after{content:' ▼';color:var(--green3)}
+    td{padding:11px 14px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap;color:var(--ink2)}
+    td:first-child{color:var(--ink);font-weight:700}
+    td:nth-child(2){max-width:220px;overflow:hidden;text-overflow:ellipsis}
+    tbody tr:hover td{background:#FAFAF8}
+    td.positive{color:var(--green3);font-weight:700}td.negative{color:var(--red);font-weight:700}
+    .tkc{display:flex;align-items:center;gap:9px}
+    .tkc .tk{width:28px;height:28px;border-radius:8px;font-size:9.5px}
+    .dd-blur{filter:blur(5px);user-select:none}
+    .dd-preview-note{padding:11px 18px;font-size:12px;color:var(--ink3);border-bottom:1px solid var(--line2);background:#FAFAF8}
+    .dd-gate{position:relative;min-height:380px}
+    .dd-gate table{filter:blur(4px);opacity:.45;pointer-events:none}
+    .dd-gate-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(470px,92%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center;box-shadow:0 24px 60px rgba(15,61,46,.16)}
+    .dd-lock{font-size:26px}
+    .dd-gate-card h3{font-size:20px;font-weight:800;letter-spacing:-.5px;margin-top:4px}
+    .dd-gate-card h3 span{color:var(--green3)}
+    .dd-sub{color:var(--ink2);font-size:13px;margin:8px 0 14px}
+    .dd-gate-form{display:flex;gap:8px}
+    .dd-gate-form input[type=email]{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:14px}
+    .dd-gate-form button{height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--green);color:#fff;font-weight:700;cursor:pointer}
+    .dd-gate-err{color:var(--red);font-size:12.5px;margin-top:8px;min-height:1px}
+    .dd-gate-fine{color:var(--ink3);font-size:11.5px;margin-top:8px}
+    .dd-gate-done p{color:var(--ink2);font-size:13.5px;margin-top:6px}
+    .loading{padding:40px;text-align:center;color:var(--ink3)}
+
+    /* income projection + calculator */
+    .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+    .panel h3{font-size:16px;font-weight:700}
+    .panel .sub{font-size:12px;color:var(--ink3);margin-top:2px}
+    .seg{display:inline-flex;background:var(--line2);border-radius:8px;padding:3px;gap:2px}
+    .seg button{border:0;background:transparent;font-size:12px;font-weight:600;color:var(--ink2);padding:5px 10px;border-radius:6px;cursor:pointer}
+    .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+    .chart{position:relative;margin-top:8px}.chart svg{display:block;width:100%;height:auto}
+    .tip{position:absolute;pointer-events:none;background:var(--green);color:#fff;border-radius:8px;padding:6px 9px;font-size:11.5px;font-weight:600;display:none;white-space:nowrap;transform:translate(-50%,-115%)}
+    .tip small{display:block;color:#A8E5C9;font-weight:500}
+    .calc .amt{font-size:26px;font-weight:800;letter-spacing:-.8px;margin-top:6px}
+    .calc input[type=range]{width:100%;accent-color:var(--green3);margin:8px 0}
+    .calc .out{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .calc .out div{background:#FAFAF8;border:1px solid var(--line2);border-radius:10px;padding:9px 6px;text-align:center}
+    .calc .out b{display:block;font-size:15px;color:var(--green3)}.calc .out span{font-size:10.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}
+    .goal .bar{height:10px;background:var(--line2);border-radius:999px;overflow:hidden;margin:10px 0 6px}
+    .goal .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green3),var(--mint));border-radius:999px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+    .note{font-size:11.5px;color:var(--ink3);margin-top:8px}
+
+    /* story + faq */
+    .story{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+    .story img{width:96px;height:96px;border-radius:50%;border:3px solid var(--green3)}
+    .story p{color:var(--ink2);font-size:14px;margin-top:6px}
+    .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+    .facts div{background:#FAFAF8;border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
+    .facts b{display:block;font-size:18px;letter-spacing:-.5px}.facts span{font-size:11.5px;color:var(--ink3)}
+    .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .rule{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+    .rule .n{font-size:11px;color:var(--green3);font-weight:800}
+    .rule b{display:block;font-size:14.5px;margin:4px 0}
+    .rule p{font-size:12.5px;color:var(--ink2)}
+    details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:8px}
+    summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+    summary::after{content:'+';color:var(--ink3);font-weight:400}
+    details[open] summary::after{content:'−'}
+    details p{color:var(--ink2);font-size:13.5px;padding:0 0 14px}
+
+    .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:center;transition:border-color .15s}
+    .tool:hover{border-color:var(--green3)}
+    .tool .e{width:38px;height:38px;border-radius:10px;background:var(--mint-bg);display:grid;place-items:center;font-size:18px;flex-shrink:0}
+    .tool b{display:block;font-size:13.5px}.tool span{font-size:12px;color:var(--ink3)}
+
+    footer{margin-top:50px;border-top:1px solid var(--line);padding-top:22px;text-align:center;font-size:12px;color:var(--ink3)}
+    footer nav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+    footer nav a{color:var(--ink2)}
+    footer p{max-width:720px;margin:6px auto}
+
+    /* ===== Responsive ===== */
+    @media (max-width:1399px){:root{--rail:180px}.ad span{font-size:11px}.ad img{width:38px;height:38px}}
+    @media (min-width:1180px){body{padding:0 calc(var(--rail) + 24px)}}
+    @media (max-width:1179px){
+      .rail{display:none}
+      .mq{display:block;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg);padding:10px 0}
+      .mq.bottom{position:fixed;left:0;right:0;bottom:0;border-top:1px solid var(--line);border-bottom:0;z-index:30;background:rgba(246,246,244,.96);backdrop-filter:blur(8px)}
+      .mq .track{display:flex;gap:10px;width:max-content;animation:mq 38s linear infinite}
+      .mq.bottom .track{animation-direction:reverse}
+      .mq a{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:12px;border-width:1px;border-style:solid;font-weight:700;font-size:13.5px;white-space:nowrap}
+      .mq a img{width:24px;height:24px;border-radius:6px}
+      .sq-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+      .sq-grid .ad{aspect-ratio:1/1;max-height:none}
+      body{padding-bottom:66px}
+    }
+    @keyframes mq{to{transform:translateX(-50%)}}
+    @media (max-width:760px){
+      .wrap{padding:0 14px 40px}
+      .cta-row{flex-direction:column}
+      .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .st .v{font-size:20px}
+      .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .two{grid-template-columns:minmax(0,1fr)}
+      .sq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .rules,.tools{grid-template-columns:minmax(0,1fr)}
+      .story{grid-template-columns:minmax(0,1fr);text-align:center}.story img{margin:0 auto}
+      .dd-gate{min-height:440px}.dd-gate-form{flex-direction:column}
+      h1{letter-spacing:-1px}
+    }
+    @media (prefers-reduced-motion:reduce){.mq .track{animation:none}}
     </style>
 </head>
 <body>
-    <!-- Background Orbs -->
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
 
-    <div class="container">
-        <!-- Header -->
-        <header>
-            <div class="header-logo">
-                <img src="https://i.postimg.cc/GBFTBfX1/Devoted-Dividends-Logo.png" alt="Devoted Dividends Logo" class="logo-img">
-                <h1>Devoted Dividend's Portfolio</h1>
-            </div>
-        </header>
+<!-- Sponsor rails: 4 left, 4 right (desktop). Mobile shows scrolling strips + square grids. -->
+<aside class="rail left" id="railL" aria-label="Sponsors"></aside>
+<aside class="rail right" id="railR" aria-label="Sponsors"></aside>
+<div class="mq top" aria-label="Sponsors"><div class="track" id="mqTop"></div></div>
 
-        <!-- Added content - right above the banners -->
-        <div style="text-align: center; margin: 2rem 0 2rem;">
-            <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">My Portfolio 🧑‍💼</h1>
-            <p style="color: var(--text-secondary); max-width: 800px; margin: 0 auto; font-size: 1.1rem;">
-                <strong>Disclaimer:</strong><br>
-                Nothing here is financial advice. Nothing is a buy or sell signal.<br>
-                Portfolio holdings are updated often but can be inaccurate at times.<br>
-                <em>For entertainment purposes only.</em><br>
-                 <em>*Current or previous sponsors & affiliate links are used on this website*</em>
-            </p>
-        </div>
+<div class="wrap">
+    <a class="brand" href="/"><img src="/img/dd-logo.png" alt="Devoted Dividend logo" width="34" height="34">Devoted Dividend</a>
 
-        <!-- Horizontal promo banners grid -->
-        <div class="promo-grid">
-            <div class="promo-banner">
-                <div class="banner-content">
-                    <a href="https://topdividendetfs.com/" target="_blank" class="banner-link">
-                        <div class="banner-title">Top 100 Dividend ETFs 💵</div>
-                        <div class="banner-subtitle">Explore the complete list </div>
-                    </a>
-                </div>
-            </div>
+    <h1>The real dividend portfolio of a <span class="g">full-time dividend investor</span></h1>
+    <p class="lede">11 years of dividend investing. Financially free at 31. Here is every ETF and stock I own and the <u id="lede-income">$119.9K a year</u> it pays me. Updated weekly.</p>
 
-            <div class="promo-banner">
-                <div class="banner-content">
-                    <a href="https://weeklyetfs.com/" target="_blank" class="banner-link">
-                        <div class="banner-title">Top 100 Weekly Paying ETFs 📅</div>
-                        <div class="banner-subtitle">Weekly dividend calculator & rankings </div>
-                    </a>
-                </div>
-            </div>
-
-            <div class="promo-banner">
-                <div class="banner-content">
-                    <a href="https://www.youtube.com/@DevotedDividend" target="_blank" class="banner-link">
-                        <div class="banner-title">My YouTube Channel 📹</div>
-                        <div class="banner-subtitle">Dividend investing tips & updates </div>
-                    </a>
-                </div>
-            </div>
-
-            <div class="promo-banner">
-                <div class="banner-content">
-                    <a href="https://dividendempire2000.gumroad.com/l/DividendInvestingg?layout=profile" target="_blank" class="banner-link">
-                        <div class="banner-title">Grab My Dividend Investing Guide 💰</div>
-                        <div class="banner-subtitle">Step-by-step beginner to advanced guide </div>
-                    </a>
-                </div>
-            </div>
-
-            <div class="promo-banner">
-                <div class="banner-content">
-                    <a href="https://topdividendtools.com/" target="_blank" class="banner-link">
-                        <div class="banner-title">Top Dividend Tools 🛠️</div>
-                        <div class="banner-subtitle">Discover the best tools for dividend investors </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- StockAnalysis.com Pro Banner -->
-        <div class="promo-grid" style="margin: 1.5rem 0;">
-            <div class="promo-banner" style="grid-column: span 5; min-height: 140px;">
-                <div class="banner-content">
-                    <a href="https://stockanalysis.com/pro/?ref=Dividend" target="_blank" class="banner-link">
-                        <div class="banner-title" style="font-size: 1.7rem; color: #00ff88;">📊 StockAnalysis.com Pro</div>
-                        <div class="banner-subtitle" style="font-size: 1.05rem;">Professional stock & ETF research • Financial statements • Valuation tools • Unlimited access</div>
-                        <div style="margin-top: 12px; color: #00ff88; font-weight: 700;">Discount Code: DIVIDEND - 10% OFF Site-Wide!<br>Special access via my link →</div>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- FastGraphs Image Display Banner -->
-        <div class="image-display-banner-wrap">
-            <a href="https://www.fastgraphs.com/?utm_source=partner&utm_medium=devoteddividend&utm_campaign=june2026banner" target="_blank" rel="noopener" class="image-display-banner">
-                <img src="https://devoteddividend.com/fast.jpg" alt="FastGraphs - The Fundamental Analyzer" />
-            </a>
-        </div>
-
-        <!-- Holdings Section -->
-        <section class="holdings-section" id="holdings">
-            <div class="section-header">
-                <h2 class="section-title">Current Holdings</h2>
-                <div class="filters">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="high">High Yield</button>
-                    <button class="filter-btn" data-filter="ultra">Ultra High Yield</button>
-                    <button class="filter-btn" data-filter="growth">Growth</button>
-                </div>
-            </div>
-
-            <!-- Search Bar -->
-            <div class="search-container">
-                <div class="search-bar">
-                    <input 
-                        type="text" 
-                        id="search-input" 
-                        class="search-input" 
-                        placeholder="🔍 Search holdings by symbol, company name..."
-                    />
-                </div>
-            </div>
-
-            <!-- Dividend Income Stats -->
-            <div class="dividend-stats">
-                <div class="dividend-stat-card">
-                    <div class="dividend-stat-label">Annual Income</div>
-                    <div class="dividend-stat-value" id="annual-income">$0</div>
-                    <div class="dividend-stat-sublabel">Per Year</div>
-                </div>
-                <div class="dividend-stat-card">
-                    <div class="dividend-stat-label">Monthly Income</div>
-                    <div class="dividend-stat-value" id="monthly-income">$0</div>
-                    <div class="dividend-stat-sublabel">Per Month</div>
-                </div>
-                <div class="dividend-stat-card">
-                    <div class="dividend-stat-label">Weekly Income</div>
-                    <div class="dividend-stat-value" id="weekly-income">$0</div>
-                    <div class="dividend-stat-sublabel">Per Week</div>
-                </div>
-            </div>
-
-            <div class="table-container" id="table-wrapper">
-                <div class="loading">
-                    <div class="loading-spinner"></div>
-                    <p>Loading your dividend holdings...</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- iTrustCapital Image Display Banner -->
-        <div class="image-display-banner-wrap">
-            <a href="https://www.itrustcapital.com/go/devoted-dividend" target="_blank" rel="sponsored noopener" class="image-display-banner">
-                <img src="https://devoteddividend.com/itrustcapital.jpg" width="728" height="90" alt="iTrustCapital - The Crypto IRA for long-term investors" />
-            </a>
-        </div>
-
-        <!-- Horizontal promo banners grid -->
-        <h1 style="text-align: center; color: white; font-size: 3.5rem; font-weight: 700; margin: 2rem 0 1.5rem; text-shadow: 0 0 15px rgba(0, 255, 136, 0.3);">
-            My favorite investing tools 👇
-        </h1>
-        <div class="promo-grid">
-            <div class="promo-banner">
-                <div class="banner-content">
-                    <a href="https://topdividendetfs.com/" target="_blank" class="banner-link">
-                        <div class="banner-title">Top 100 Dividend ETFs 💵</div>
-                        <div class="banner-subtitle">Explore the complete list </div>
-                    </a>
-                </div>
-            </div>
-
-            <div class="promo-banner">
-                <div class="banner-content">
-                    <a href="https://weeklyetfs.com/" target="_blank" class="banner-link">
-                        <div class="banner-title">Top 100 Weekly Paying ETFs 📅</div>
-                        <div class="banner-subtitle">Weekly dividend calculator & rankings </div>
-                    </a>
-                </div>
-            </div>
-
-            <div class="promo-banner">
-                <div class="banner-content">
-                    <a href="https://www.youtube.com/@DevotedDividend" target="_blank" class="banner-link">
-                        <div class="banner-title">My YouTube Channel 📹</div>
-                        <div class="banner-subtitle">Dividend investing tips & updates </div>
-                    </a>
-                </div>
-            </div>
-
-            <div class="promo-banner">
-                <div class="banner-content">
-                    <a href="https://dividendempire2000.gumroad.com/l/DividendInvestingg?layout=profile" target="_blank" class="banner-link">
-                        <div class="banner-title">Grab My Dividend Investing Guide 💰</div>
-                        <div class="banner-subtitle">Step-by-step beginner to advanced guide </div>
-                    </a>
-                </div>
-            </div>
-
-            <div class="promo-banner">
-                <div class="banner-content">
-                    <a href="https://topdividendtools.com/" target="_blank" class="banner-link">
-                        <div class="banner-title">Top Dividend Tools 🛠️</div>
-                        <div class="banner-subtitle">Discover the best tools for dividend investors </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- StockAnalysis.com Pro Banner -->
-        <div class="promo-grid" style="margin: 1.5rem 0;">
-            <div class="promo-banner" style="grid-column: span 5; min-height: 140px;">
-                <div class="banner-content">
-                    <a href="https://stockanalysis.com/pro/?ref=Dividend" target="_blank" class="banner-link">
-                        <div class="banner-title" style="font-size: 1.7rem; color: #00ff88;">📊 StockAnalysis.com Pro</div>
-                        <div class="banner-subtitle" style="font-size: 1.05rem;">Professional stock & ETF research • Financial statements • Valuation tools • Unlimited access</div>
-                        <div style="margin-top: 12px; color: #00ff88; font-weight: 700;">Special access via my link →</div>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        <footer style="text-align: center; padding: 2rem 0; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.875rem;">
-            <p style="margin-bottom: 1rem;">
-                <a href="/terms-of-use.html" style="color: var(--text-secondary); margin: 0 1rem; text-decoration: none;">Terms of Use</a> •
-                <a href="/privacy.html" style="color: var(--text-secondary); margin: 0 1rem; text-decoration: none;">Privacy Policy</a> •
-                <a href="mailto:Business@TopDividendETFs.com" style="color: var(--text-secondary); margin: 0 1rem; text-decoration: none;">Contact</a>
-            </p>
-
-            <p style="font-weight: 600; color: white; margin: 0.5rem 0;">
-Disclaimer: DevotedDividend.com is for educational purposes only. Data and information may be inaccurate or outdated. Investing carries risk, including loss of principal. We are not financial advisors & this is NOT Financial Advice. Always consult a licensed financial advisor before making investment decisions.            </p>
-
-            <p style="margin-top: 0.5rem;">
-                Dividend Portfolio Dashboard • Last Updated: <span id="last-update"></span>
-            </p>
-        </footer>
+    <div class="cta-row">
+        <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search-input" placeholder='Search my holdings, e.g. "JEPI"' aria-label="Search holdings"></label>
+        <a class="btn" href="#holdings" id="hero-unlock">🔓 Unlock all holdings</a>
     </div>
-<p style="margin: 2rem auto; max-width: 800px; font-size: 0.85rem; color: #6b7280; text-align: center;">
-    <strong>Affiliate Disclosure:</strong> Some links on this site are affiliate links. I may earn a small commission if you make a purchase through these links, at no extra cost to you. 
-    Thank you for supporting this site.
-</p>
-    <!-- STICKY PRO BANNER -->
-    <div class="sticky-pro" id="sticky-yt-bar">
-        <a class="sticky-pro-link" href="https://topdividendetfspro.com/?utm_source=devoteddividend&utm_medium=sticky_banner&utm_campaign=pro" target="_blank" rel="noopener">
-            <div class="sticky-pro-left">
-                <div class="pro-badge">PRO</div>
-                <div class="sticky-pro-text">
-                    <div class="headline"><span class="hl-full">Stop guessing. See the data <em>I use to pick every dividend ETF.</em></span><span class="hl-short">Stop guessing. <em>See the data I use.</em></span></div>
-                    <div class="sub"><b>160+</b> income ETFs &bull; Ratings &amp; tax grades &bull; Advanced filters &bull; Daily yield &amp; return tracking</div>
+    <nav class="mini-nav"><a href="#holdings">Portfolio</a><i>·</i><a href="#income">Income</a><i>·</i><a href="#story">My story</a><i>·</i><a href="#tools">Tools</a><i>·</i><a href="https://x.com/DevotedDividend" target="_blank" rel="noopener">X</a><i>·</i><a href="https://topdividendetfs.com/advertise" target="_blank" rel="noopener">Advertise</a></nav>
+
+    <section class="sec" id="income">
+        <div class="sec-h"><h2>My dividend income</h2><a href="#holdings">See what pays it ›</a></div>
+        <div class="stats">
+            <div class="st"><span class="tag">LIVE</span><div class="k">Annual income</div><div class="v g" id="annual-income">$—</div><div class="s">per year</div></div>
+            <div class="st"><div class="k">Monthly income</div><div class="v" id="monthly-income">$—</div><div class="s">per month</div></div>
+            <div class="st"><div class="k">Weekly income</div><div class="v" id="weekly-income">$—</div><div class="s">per week</div></div>
+            <div class="st"><div class="k">Holdings</div><div class="v" id="holding-count">—</div><div class="s">ETFs and stocks</div></div>
+            <div class="st"><div class="k">Investing for</div><div class="v">11 yrs</div><div class="s">financially free at 31</div></div>
+            <div class="st"><div class="k">Following</div><div class="v">84K+</div><div class="s">on X @DevotedDividend</div></div>
+        </div>
+    </section>
+
+    <div class="sq-grid" id="sqTop" aria-label="Sponsors"></div>
+
+    <section class="sec" id="picks">
+        <div class="sec-h"><h2>From my portfolio</h2><a href="#holdings">View all ›</a></div>
+        <div class="cards" id="cards"><div class="loading">Loading…</div></div>
+    </section>
+
+    <section class="sec" id="holdings">
+        <div class="board">
+            <div class="board-h">
+                <h3>My holdings</h3>
+                <div class="pills">
+                    <button class="pill filter-btn active" data-filter="all">All</button>
+                    <button class="pill filter-btn" data-filter="high">High yield</button>
+                    <button class="pill filter-btn" data-filter="ultra">Ultra high yield</button>
+                    <button class="pill filter-btn" data-filter="growth">Growth</button>
                 </div>
             </div>
-            <span class="sticky-pro-cta"><span class="cta-full">Get PRO Access</span><span class="cta-short">Get PRO</span> <span class="arrow">&rarr;</span></span>
-        </a>
-        <button class="sticky-pro-dismiss" id="dismiss-sticky" title="Dismiss" aria-label="Dismiss">&times;</button>
-    </div>
+            <div class="tw" id="table-wrapper"><div class="loading">Loading my holdings…</div></div>
+        </div>
+    </section>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
-    <script>
-        // Your Google Sheets CSV URL
-        const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR-5ZLMaQ_kB0UrQ0ieEIIwF1RbX33b6E_fDziGlOr_Thbf1-SI8TBRhJpvuyI91lfma04uQzAWJkUP/pub?gid=649901166&single=true&output=csv';
+    <section class="sec two">
+        <div class="panel">
+            <div class="sec-h" style="margin:0"><div><h3>Where my income is headed</h3><div class="sub" id="proj-sub">If I reinvest every dividend at today's yield (no price growth)</div></div>
+                <div class="seg" id="yrs"><button data-y="1">1Y</button><button data-y="5" class="on">5Y</button><button data-y="10">10Y</button><button data-y="20">20Y</button></div></div>
+            <div class="chart" id="cbox"><svg id="csvg" viewBox="0 0 600 230" role="img" aria-label="Projected dividend income"></svg><div class="tip" id="ctip"></div></div>
+        </div>
+        <div class="panel calc">
+            <h3>What would my portfolio pay you?</h3>
+            <div class="sub">At my portfolio's overall yield of <b id="py">~6.6%</b></div>
+            <div class="amt" id="amtv">$100,000</div>
+            <input type="range" id="amt" min="5000" max="1000000" step="5000" value="100000" aria-label="Amount invested">
+            <div class="out"><div><b id="oy">$0</b><span>Year</span></div><div><b id="om">$0</b><span>Month</span></div><div><b id="ow">$0</b><span>Week</span></div></div>
+            <div class="goal" style="margin-top:16px"><div class="sub">My goal: $10,000 a month</div><div class="bar"><i id="goal"></i></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)"><span id="goal-now">$—/mo</span><b id="goal-pct" style="color:var(--green3)">—</b></div></div>
+            <div class="note">Illustration only. Not financial advice.</div>
+        </div>
+    </section>
 
-        // Update timestamp
-        document.getElementById('last-update').textContent = new Date().toLocaleString('en-US', {
-            month: 'short',
-            day: 'numeric',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit'
-        });
+    <section class="sec panel" id="story">
+        <div class="story"><img src="/img/dd-logo.png" alt="Devoted Dividend" width="96" height="96">
+            <div><h3 style="font-size:20px;letter-spacing:-.5px">Hi, I'm Benjie 👋</h3>
+            <p>I've been dividend investing for about 11 years and became financially free at 31. Today my portfolio pays my bills, and I share every position here so you can see exactly what a real income portfolio looks like. No theory, just what I own and what it pays.</p></div></div>
+        <div class="facts"><div><b>11 yrs</b><span>dividend investing</span></div><div><b>31</b><span>age I hit financial freedom</span></div><div><b id="facts-income">$119.9K</b><span>dividends per year</span></div><div><b>84K+</b><span>followers on X</span></div></div>
+    </section>
 
-        // Fetch and parse the Google Sheets data
-        async function loadHoldings() {
-            try {
-                const response = await fetch(SHEET_URL);
-                const csvText = await response.text();
-                
-                Papa.parse(csvText, {
-                    header: true,
-                    skipEmptyLines: true,
-                    complete: function(results) {
-                        console.log('Parsed data:', results.data);
-                        renderTable(results.data);
-                        updateStats(results.data);
-                    },
-                    error: function(error) {
-                        console.error('Parse error:', error);
-                        showError('Error parsing spreadsheet data');
-                    }
-                });
-            } catch (error) {
-                console.error('Fetch error:', error);
-                showError('Could not load spreadsheet data');
-            }
-        }
+    <section class="sec">
+        <div class="sec-h"><h2>How I pick what goes in here</h2></div>
+        <div class="rules">
+            <div class="rule"><span class="n">01</span><b>Total return over yield</b><p>A 40% yield means nothing if the price keeps sinking. I check total return first.</p></div>
+            <div class="rule"><span class="n">02</span><b>Watch for price decay</b><p>If a fund's price keeps falling, part of the payout is your own money coming back.</p></div>
+            <div class="rule"><span class="n">03</span><b>Mix steady and high yield</b><p>Most of my income comes from 3 to 20% yielders, with a few ultra high yield and growth names.</p></div>
+        </div>
+    </section>
 
-        function renderTable(data) {
-            const tableWrapper = document.getElementById('table-wrapper');
-            
-            if (!data || data.length === 0) {
-                tableWrapper.innerHTML = '<div class="loading"><p>No holdings data found</p></div>';
-                return;
-            }
+    <div class="sq-grid" id="sqBottom" aria-label="Sponsors"></div>
 
-            const headers = Object.keys(data[0]);
+    <section class="sec" id="tools">
+        <div class="sec-h"><h2>Tools and sites I use</h2></div>
+        <div class="tools">
+            <a class="tool" href="https://topdividendetfs.com/" target="_blank" rel="noopener"><span class="e">💵</span><div><b>Top 100 Dividend ETFs</b><span>Ranked and updated daily</span></div></a>
+            <a class="tool" href="https://weeklyetfs.com/" target="_blank" rel="noopener"><span class="e">📅</span><div><b>Top 100 Weekly ETFs</b><span>Weekly payers and calculator</span></div></a>
+            <a class="tool" href="https://monthlyetfs.com/" target="_blank" rel="noopener"><span class="e">🗓️</span><div><b>Monthly ETFs</b><span>The best monthly payers</span></div></a>
+            <a class="tool" href="https://etftotalreturns.com/" target="_blank" rel="noopener"><span class="e">📈</span><div><b>ETF Total Returns</b><span>Scorecards and matchups</span></div></a>
+            <a class="tool" href="https://www.youtube.com/@DevotedDividend" target="_blank" rel="noopener"><span class="e">📹</span><div><b>My YouTube channel</b><span>Dividend investing updates</span></div></a>
+            <a class="tool" href="https://x.com/DevotedDividend" target="_blank" rel="noopener"><span class="e">𝕏</span><div><b>@DevotedDividend</b><span>Daily ETF research</span></div></a>
+        </div>
+    </section>
 
-            data = data.filter(row => {
-                const firstCol = Object.values(row)[0];
-                if (!firstCol || firstCol.trim() === '') return false;
-                if (String(firstCol).includes('$') || String(firstCol).toLowerCase().includes('total')) return false;
-                if (String(firstCol).toLowerCase().trim() === headers[0].toLowerCase().trim()) return false;
-                return true;
-            });
+    <section class="sec">
+        <div class="sec-h"><h2>Questions</h2></div>
+        <details><summary>How long have you been dividend investing?</summary><p>About 11 years. I became financially free at 31 through dividend investing and now live off the income my portfolio pays.</p></details>
+        <details><summary>How often is the portfolio updated?</summary><p>The holdings come straight from my portfolio spreadsheet and are updated often, usually weekly. Prices and yields can lag, so double check before you act on anything.</p></details>
+        <details><summary>How do I see all of the holdings?</summary><p>The first 10 holdings are public. Enter your email and confirm it to unlock every holding with share counts, cost basis and the income each one pays. It's free.</p></details>
+        <details><summary>Is this financial advice?</summary><p>No. This is my personal portfolio, shared for educational and entertainment purposes. Nothing here is a buy or sell signal. Always do your own research.</p></details>
+        <details><summary>Can my brand sponsor this site?</summary><p>Yes. There are 8 square sponsor spots on every page. See <a href="https://topdividendetfs.com/advertise" target="_blank" rel="noopener" style="text-decoration:underline">advertising options</a> or email Business@TopDividendETFs.com</p></details>
+    </section>
 
-            if (data.length === 0) {
-                tableWrapper.innerHTML = '<div class="loading"><p>No holdings data found</p></div>';
-                return;
-            }
+    <footer>
+        <nav><a href="/about.html">About</a><a href="/links.html">Links</a><a href="/terms-of-use.html">Terms of Use</a><a href="/privacy.html">Privacy Policy</a><a href="https://topdividendetfs.com/advertise" target="_blank" rel="noopener">Advertise</a><a href="mailto:Business@TopDividendETFs.com">Contact</a></nav>
+        <p><b>Disclaimer:</b> DevotedDividend.com is for educational and entertainment purposes only. Holdings are updated often but can be inaccurate or delayed. Investing carries risk, including loss of principal. Nothing here is financial advice or a buy or sell signal.</p>
+        <p><b>Affiliate disclosure:</b> Some links are current or previous sponsors or affiliate links. I may earn a commission at no extra cost to you.</p>
+        <p>Last updated: <span id="last-update"></span></p>
+    </footer>
+</div>
 
-            const ddLocked = !ddIsUnlocked();
-            const ddTotal = data.length;
-            if (ddLocked) data = ddPreviewRows(data, headers);
-            
-            let tableHTML = `
-                <table id="holdings-table">
-                    <thead>
-                        <tr>
-                            ${headers.map((header, index) => `<th class="sortable" data-column="${index}" data-type="auto">${header}</th>`).join('')}
-                        </tr>
-                    </thead>
-                    <tbody id="holdings-body">
-            `;
+<div class="mq bottom" aria-label="Sponsors"><div class="track" id="mqBot"></div></div>
 
-            data.forEach((row, index) => {
-                let category = 'growth';
-                const yieldValue = parseFloat(String(row['Dividend Yield'] || row['Yield'] || '0').replace(/[%$,]/g, ''));
-                if (yieldValue > 20) category = 'ultra';
-                else if (yieldValue > 3) category = 'high';
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+<script>
+/* ===== Sponsors (8 square slots) ===== */
+const SPONSORS = [
+  { name: 'StockAnalysis Pro', tag: 'Pro stock & ETF research. 10% off with code DIVIDEND', cta: 'Get 10% off →', url: 'https://stockanalysis.com/pro/?ref=Dividend', logo: '/img/sp-stockanalysis.png', theme: 't-sa' },
+  { name: 'FAST Graphs', tag: 'The fundamentals analyzer. See fair value fast.', cta: 'Try FAST Graphs →', url: 'https://www.fastgraphs.com/?utm_source=partner&utm_medium=devoteddividend&utm_campaign=june2026banner', logo: '/img/sp-fastgraphs.png', theme: 't-fg' },
+  { name: 'iTrustCapital', tag: 'The crypto IRA for long-term investors. $100 bonus when you fund $1,000+', cta: 'Get started →', url: 'https://www.itrustcapital.com/go/devoted-dividend', logo: '/img/sp-itrustcapital.png', theme: 't-it' },
+  { name: 'TopDividendETFsPRO', tag: '160+ income ETFs with ratings, tax grades and price decay', cta: 'Get PRO →', url: 'https://topdividendetfspro.com/?utm_source=devoteddividend&utm_medium=square&utm_campaign=pro', logo: '/img/sp-topdividendetfspro.png', theme: 't-pro' },
+  { name: 'Top Dividend Tools', tag: 'Every tracker, screener and calculator for dividend investors', cta: 'Explore tools →', url: 'https://topdividendtools.com/', logo: '/img/sp-topdividendtools.png', theme: 't-tdt' },
+  { name: 'My Dividend Guide', tag: 'My step-by-step guide, beginner to advanced', cta: 'Get the guide →', url: 'https://dividendempire2000.gumroad.com/l/DividendInvestingg?layout=profile', logo: '/img/dd-logo.png', theme: 't-dg' },
+  null, null
+];
+const OPEN_URL = 'https://topdividendetfs.com/advertise';
+const openLeft = SPONSORS.filter(s => !s).length;
+function adHTML(s) {
+  if (!s) return `<a class="ad open" href="${OPEN_URL}" target="_blank" rel="noopener"><span class="ic">📣</span><b>Advertise here</b><span>${openLeft}/8 spots left</span></a>`;
+  return `<a class="ad ${s.theme}" href="${s.url}" target="_blank" rel="sponsored noopener" data-sponsor="${s.name}"><span class="lbl">Ad</span><img src="${s.logo}" alt="${s.name} logo" width="44" height="44" loading="lazy"><b>${s.name}</b><span>${s.tag}</span><em>${s.cta}</em></a>`;
+}
+function pillHTML(s) {
+  if (!s) return `<a href="${OPEN_URL}" target="_blank" rel="noopener" style="border-style:dashed;border-color:#C9CCC9;color:#8D928F">📣 Advertise here</a>`;
+  return `<a class="${s.theme}" href="${s.url}" target="_blank" rel="sponsored noopener" data-sponsor="${s.name}"><img src="${s.logo}" alt="" width="24" height="24">${s.name}</a>`;
+}
+document.getElementById('railL').innerHTML = SPONSORS.slice(0, 4).map(adHTML).join('');
+document.getElementById('railR').innerHTML = SPONSORS.slice(4, 8).map(adHTML).join('');
+document.getElementById('sqTop').innerHTML = SPONSORS.slice(0, 4).map(adHTML).join('');
+document.getElementById('sqBottom').innerHTML = SPONSORS.slice(4, 8).map(adHTML).join('');
+const pills = SPONSORS.map(pillHTML).join('');
+document.getElementById('mqTop').innerHTML = pills + pills;
+document.getElementById('mqBot').innerHTML = pills + pills;
+document.addEventListener('click', e => { const a = e.target.closest('[data-sponsor]'); if (a && typeof gtag === 'function') gtag('event', 'sponsor_click', { sponsor: a.dataset.sponsor }); });
 
-                tableHTML += `<tr data-category="${category}" style="animation-delay: ${index * 0.05}s;">`;
-                
-                headers.forEach((header, colIndex) => {
-                    let cellValue = row[header] || '';
-                    let cellClass = '';
-                    
-                    if (colIndex === 0 && cellValue) {
-                        cellValue = `<div class="ticker">${cellValue}</div>`;
-                    } else if (String(cellValue).includes('%')) {
-                        const numValue = parseFloat(String(cellValue).replace(/[%$,]/g, ''));
-                        cellClass = numValue >= 0 ? 'positive' : 'negative';
-                    } else if (String(cellValue).match(/^\$?-?\d+[\d,]*\.?\d*$/)) {
-                        const numValue = parseFloat(String(cellValue).replace(/[$,]/g, ''));
-                        if (header.toLowerCase().includes('gain') || header.toLowerCase().includes('loss') || header.toLowerCase().includes('return')) {
-                            cellClass = numValue >= 0 ? 'positive' : 'negative';
-                        }
-                    }
-                    
-                    tableHTML += `<td class="${cellClass}">${cellValue}</td>`;
-                });
-                
-                tableHTML += '</tr>';
-            });
+/* ===== Holdings data (Google Sheet) ===== */
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR-5ZLMaQ_kB0UrQ0ieEIIwF1RbX33b6E_fDziGlOr_Thbf1-SI8TBRhJpvuyI91lfma04uQzAWJkUP/pub?gid=649901166&single=true&output=csv';
+document.getElementById('last-update').textContent = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const num = v => parseFloat(String(v == null ? '' : v).replace(/[%$,]/g, ''));
+const COLORS = ['#0F3D2E', '#145239', '#1C6B4A', '#24875D', '#2E6F59', '#3B7D52', '#0B5C43', '#285E4A', '#1F4D3C', '#357A5A'];
+const catOf = y => y > 20 ? 'ultra' : y > 3 ? 'high' : 'growth';
+let PORT_YIELD = 0.066, ANNUAL = 0;
 
-            tableHTML += `
-                    </tbody>
-                </table>
-            `;
+async function loadHoldings() {
+  try {
+    const csvText = await (await fetch(SHEET_URL)).text();
+    Papa.parse(csvText, { header: true, skipEmptyLines: true,
+      complete: r => { updateStats(r.data); renderTable(r.data); },
+      error: () => showError('Error parsing spreadsheet data') });
+  } catch (e) { showError('Could not load my holdings right now. Please refresh.'); }
+}
 
-            tableWrapper.innerHTML = tableHTML;
-            if (ddLocked) ddRenderGate(tableWrapper, headers, ddTotal);
+function cleanRows(data, headers) {
+  return data.filter(row => {
+    const first = Object.values(row)[0];
+    if (!first || !String(first).trim()) return false;
+    if (String(first).includes('$') || String(first).toLowerCase().includes('total')) return false;
+    if (String(first).toLowerCase().trim() === headers[0].toLowerCase().trim()) return false;
+    return true;
+  });
+}
 
-            const style = document.createElement('style');
-            style.textContent = `
-                @keyframes fadeIn {
-                    from { opacity: 0; transform: translateY(10px); }
-                    to { opacity: 1; transform: translateY(0); }
-                }
-                tbody tr { animation: fadeIn 0.5s ease-out backwards; }
-            `;
-            document.head.appendChild(style);
+function renderTable(raw) {
+  const wrap = document.getElementById('table-wrapper');
+  if (!raw || !raw.length) { wrap.innerHTML = '<div class="loading">No holdings found</div>'; return; }
+  const headers = Object.keys(raw[0]);
+  let data = cleanRows(raw, headers);
+  if (!data.length) { wrap.innerHTML = '<div class="loading">No holdings found</div>'; return; }
+  const total = data.length;
+  document.getElementById('holding-count').textContent = total;
+  const yCol = headers.find(h => /dividend yield/i.test(h)) || headers[5];
+  const pCol = headers.find(h => /closing price|price/i.test(h)) || headers[4];
 
-            setupFilters();
-        }
+  /* overall yield (income-weighted) for the calculator and projection */
+  const iCol = headers[7];
+  let inc = 0, val = 0;
+  data.forEach(r => { const a = num(r[iCol]), y = num(r[yCol]); if (a > 0 && y > 0) { inc += a; val += a / (y / 100); } });
+  if (val > 0) { PORT_YIELD = inc / val; document.getElementById('py').textContent = '~' + (PORT_YIELD * 100).toFixed(1) + '%'; calc(); drawProj(); }
 
-        // ===== Holdings email gate =====
-        // First 10 holdings are shown with share counts, cost and income blurred. The rest unlock after the
-        // visitor confirms their email (MailerLite double opt-in). The confirmation thank-you page links back to
-        // devoteddividend.com/?portfolio=unlocked, which unlocks the table on this browser.
-        const DD_FORM = 'https://assets.mailerlite.com/jsonp/2512297/forms/200438469419337259/subscribe';
-        const DD_KEY = 'ddPortfolioUnlocked';
-        const DD_PREVIEW = 10;
-        const DD_SENSITIVE = /(# of shares|shares|avg cost|cost per share|yield on cost|yearly|monthly|annual income|estimated)/i;
+  /* preview cards: the public first 10, highest yield first */
+  const pub = data.slice(0, DD_PREVIEW);
+  const top8 = pub.slice().sort((a, b) => num(b[yCol]) - num(a[yCol])).slice(0, 8);
+  document.getElementById('cards').innerHTML = top8.map((r, i) => {
+    const t = String(r[headers[0]]).trim(), y = num(r[yCol]), c = catOf(y);
+    const lab = c === 'ultra' ? 'ULTRA' : c === 'high' ? 'HIGH YIELD' : 'GROWTH';
+    return `<a class="hc" href="#holdings" data-q="${t}"><span class="flag f-${c}">${lab}</span><div class="top"><span class="tk" style="background:${COLORS[i % COLORS.length]}">${t.slice(0, 4)}</span><div class="nm"><b>$${t}</b><small>${r[headers[1]] || ''}</small></div></div>
+      <div class="row3"><div><span>Price</span><b>${r[pCol] || '—'}</b></div><div><span>Yield</span><b style="color:var(--green3)">${isNaN(y) ? '—' : y.toFixed(2) + '%'}</b></div><div><span>Type</span><b>${c === 'ultra' ? '20%+' : c === 'high' ? '3–20%' : '<3%'}</b></div></div></a>`;
+  }).join('');
+  document.querySelectorAll('.hc[data-q]').forEach(a => a.addEventListener('click', () => { const s = document.getElementById('search-input'); s.value = a.dataset.q; s.dispatchEvent(new Event('input')); }));
 
-        function ddIsUnlocked() {
-            try {
-                const q = new URLSearchParams(location.search);
-                if (q.get('portfolio') === 'unlocked') {
-                    localStorage.setItem(DD_KEY, '1');
-                    q.delete('portfolio');
-                    const qs = q.toString();
-                    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + (location.hash || '#holdings'));
-                    if (typeof gtag === 'function') gtag('event', 'portfolio_unlocked');
-                    return true;
-                }
-                return localStorage.getItem(DD_KEY) === '1';
-            } catch (e) { return false; }
-        }
+  const locked = !ddIsUnlocked();
+  if (locked) data = ddPreviewRows(data, headers);
+  let html = `<table id="holdings-table"><thead><tr>${headers.map((h, i) => `<th class="sortable" data-column="${i}">${h}</th>`).join('')}</tr></thead><tbody id="holdings-body">`;
+  data.forEach((row, idx) => {
+    const y = num(row[yCol]);
+    html += `<tr data-category="${catOf(isNaN(y) ? 0 : y)}">`;
+    headers.forEach((h, c) => {
+      let v = row[h] || '', cls = '';
+      if (c === 0 && v) v = `<span class="tkc"><span class="tk" style="background:${COLORS[idx % COLORS.length]}">${String(v).trim().slice(0, 4)}</span>$${String(v).trim()}</span>`;
+      else if (h === yCol && !String(v).includes('dd-blur')) cls = 'positive';
+      html += `<td class="${cls}">${v}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  wrap.innerHTML = html;
+  if (locked) ddRenderGate(wrap, headers, total);
+  setupFilters();
+}
 
-        function ddFake(i) { const n = ['1,284', '$9.37', '$2,410.55', '8.42', '$318.20', '640', '$27.15', '$1,073.88']; return n[i % n.length]; }
+/* ===== Holdings email gate (MailerLite double opt-in, same as before) ===== */
+const DD_FORM = 'https://assets.mailerlite.com/jsonp/2512297/forms/200438469419337259/subscribe';
+const DD_KEY = 'ddPortfolioUnlocked';
+const DD_PREVIEW = 10;
+const DD_SENSITIVE = /(# of shares|shares|avg cost|cost per share|yield on cost|yearly|monthly|annual income|estimated)/i;
+function ddIsUnlocked() {
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get('portfolio') === 'unlocked') {
+      localStorage.setItem(DD_KEY, '1'); q.delete('portfolio');
+      const qs = q.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + (location.hash || '#holdings'));
+      if (typeof gtag === 'function') gtag('event', 'portfolio_unlocked');
+      return true;
+    }
+    return localStorage.getItem(DD_KEY) === '1';
+  } catch (e) { return false; }
+}
+function ddFake(i) { const n = ['1,284', '$9.37', '$2,410.55', '8.42', '$318.20', '640', '$27.15', '$1,073.88']; return n[i % n.length]; }
+function ddPreviewRows(data, headers) {
+  return data.slice(0, DD_PREVIEW).map((row, r) => {
+    const out = {};
+    headers.forEach((h, c) => { const s = c > 1 && DD_SENSITIVE.test(h) && !/^dividend yield$/i.test(h.trim()); out[h] = s ? '<span class="dd-blur">' + ddFake(r + c) + '</span>' : row[h]; });
+    return out;
+  });
+}
+function ddRenderGate(wrapper, headers, total) {
+  const hidden = Math.max(total - DD_PREVIEW, 0);
+  let rows = '';
+  for (let r = 0; r < 8; r++) rows += '<tr>' + headers.map((h, c) => '<td>' + (c === 0 ? 'XXXX' : c === 1 ? 'Dividend Company Holdings' : ddFake(r + c)) + '</td>').join('') + '</tr>';
+  wrapper.insertAdjacentHTML('beforeend', `
+    <div class="dd-preview-note">Showing ${DD_PREVIEW} of ${total} holdings. Share counts, cost basis and income are hidden.</div>
+    <div class="dd-gate"><table aria-hidden="true"><tbody>${rows}</tbody></table>
+      <div class="dd-gate-card" id="dd-gate-card"><div class="dd-lock">🔒</div>
+        <h3>See my <span>entire portfolio</span>, free</h3>
+        <p class="dd-sub">Unlock all ${total} holdings${hidden ? ' (' + hidden + ' more)' : ''} with share counts, cost basis and the income each one pays me. Updated weekly.</p>
+        <form class="dd-gate-form" id="dd-gate-form" novalidate>
+          <input type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required>
+          <span style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
+          <button type="submit">Unlock my holdings</button>
+        </form>
+        <div class="dd-gate-err" id="dd-gate-err" role="alert"></div>
+        <div class="dd-gate-fine">Free. Confirm your email to unlock. Unsubscribe anytime.</div>
+      </div></div>`);
+  document.getElementById('dd-gate-form').addEventListener('submit', ddSubmit);
+}
+const DD_DISPOSABLE = /@(mailinator|guerrillamail|10minutemail|tempmail|temp-mail|yopmail|trashmail|sharklasers|getnada|dispostable|maildrop|throwawaymail|fakeinbox|mintemail|mohmal|emailondeck|moakt|burnermail|spamgourmet)\./i;
+const DD_TYPOS = { 'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmaill.com': 'gmail.com', 'gamil.com': 'gmail.com', 'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'outlok.com': 'outlook.com', 'iclod.com': 'icloud.com', 'icloud.co': 'icloud.com' };
+function ddSubmit(e) {
+  e.preventDefault();
+  const form = e.target, err = document.getElementById('dd-gate-err'), btn = form.querySelector('button');
+  err.textContent = '';
+  if (form.website.value) return;
+  const email = form.email.value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please enter a valid email address.'; return; }
+  if (DD_DISPOSABLE.test(email)) { err.textContent = "Please use your real email address. Throwaway inboxes can't confirm."; return; }
+  const dom = email.split('@')[1];
+  if (DD_TYPOS[dom]) { err.textContent = 'Did you mean ' + email.split('@')[0] + '@' + DD_TYPOS[dom] + '?'; form.email.value = email.split('@')[0] + '@' + DD_TYPOS[dom]; return; }
+  btn.disabled = true; btn.textContent = 'Sending...';
+  const fd = new FormData(); fd.append('fields[email]', email); fd.append('ml-submit', '1'); fd.append('anticsrf', 'true');
+  fetch(DD_FORM, { method: 'POST', body: fd, mode: 'cors' })
+    .then(r => r.json().catch(() => ({ success: r.ok })))
+    .catch(() => fetch(DD_FORM, { method: 'POST', body: fd, mode: 'no-cors' }).then(() => ({ success: true })))
+    .then(res => {
+      if (!res || !res.success) throw new Error('fail');
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'holdings_unlock' });
+      document.getElementById('dd-gate-card').innerHTML = `<div class="dd-gate-done"><div class="dd-lock">📬</div><h3>Check your inbox!</h3>
+        <p>I just sent a confirmation email to <b>${email.replace(/</g, '')}</b>.</p>
+        <p>Click <b>"Confirm and see my holdings"</b> in that email and my full portfolio unlocks instantly.</p>
+        <div class="dd-gate-fine">Not there in a minute? Check your Promotions or Spam folder.</div></div>`;
+    })
+    .catch(() => { btn.disabled = false; btn.textContent = 'Unlock my holdings'; err.textContent = 'Something went wrong. Please try again.'; });
+}
+document.getElementById('hero-unlock').addEventListener('click', () => setTimeout(() => { const i = document.querySelector('#dd-gate-form input[type=email]'); if (i) i.focus({ preventScroll: true }); }, 600));
 
-        function ddPreviewRows(data, headers) {
-            return data.slice(0, DD_PREVIEW).map((row, r) => {
-                const out = {};
-                headers.forEach((h, c) => {
-                    const sensitive = c > 1 && DD_SENSITIVE.test(h) && !/^dividend yield$/i.test(h.trim());
-                    out[h] = sensitive ? '<span class="dd-blur">' + ddFake(r + c) + '</span>' : row[h];
-                });
-                return out;
-            });
-        }
+/* ===== Stats ===== */
+function fmtK(v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? '$' + (v / 1e3).toFixed(1) + 'K' : v >= 1e3 ? '$' + (v / 1e3).toFixed(2) + 'K' : '$' + v.toFixed(2); }
+function countUp(el, to) { const t0 = performance.now(); (function s(t) { const k = Math.min(1, (t - t0) / 1100), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = fmtK(v); if (k < 1) requestAnimationFrame(s); })(t0); }
+function updateStats(data) {
+  if (!data || !data.length) return;
+  const headers = Object.keys(data[0]);
+  let total = 0;
+  if (headers.length >= 8) total = num(data[0][headers[7]]);
+  if (!total || isNaN(total)) {
+    for (let i = 0; i < Math.min(3, data.length) && !total; i++) for (const k in data[i]) { const v = String(data[i][k]); if (v.includes('$') && v.includes(',') && num(v) > 1000) { total = num(v); break; } }
+  }
+  if (!total) return;
+  ANNUAL = total;
+  countUp(document.getElementById('annual-income'), total);
+  countUp(document.getElementById('monthly-income'), total / 12);
+  countUp(document.getElementById('weekly-income'), total / 52);
+  document.getElementById('lede-income').textContent = fmtK(total) + ' a year';
+  document.getElementById('facts-income').textContent = fmtK(total);
+  const mo = total / 12, pct = Math.min(100, mo / 10000 * 100);
+  document.getElementById('goal-now').textContent = '$' + Math.round(mo).toLocaleString() + '/mo';
+  document.getElementById('goal-pct').textContent = pct.toFixed(1) + '%';
+  setTimeout(() => document.getElementById('goal').style.width = pct + '%', 120);
+  drawProj();
+}
 
-        function ddRenderGate(wrapper, headers, total) {
-            const hidden = Math.max(total - DD_PREVIEW, 0);
-            let rows = '';
-            for (let r = 0; r < 9; r++) {
-                rows += '<tr>' + headers.map((h, c) => '<td>' + (c === 0 ? 'XXXX' : c === 1 ? 'Dividend Company Holdings' : ddFake(r + c)) + '</td>').join('') + '</tr>';
-            }
-            wrapper.insertAdjacentHTML('beforeend', `
-                <div class="dd-preview-note">Showing ${DD_PREVIEW} of ${total} holdings. Share counts, cost basis and income are hidden.</div>
-                <div class="dd-gate">
-                    <table aria-hidden="true"><tbody>${rows}</tbody></table>
-                    <div class="dd-gate-card" id="dd-gate-card">
-                        <div class="dd-lock">🔒</div>
-                        <h3>See my <span>entire portfolio</span>, 100% free</h3>
-                        <p class="dd-sub">Unlock all ${total} holdings${hidden ? ' (' + hidden + ' more)' : ''} with share counts, cost basis and the income each one pays me. Updated often.</p>
-                        <form class="dd-gate-form" id="dd-gate-form" novalidate>
-                            <input type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required>
-                            <span style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
-                            <button type="submit">Unlock My Holdings</button>
-                        </form>
-                        <div class="dd-gate-err" id="dd-gate-err" role="alert"></div>
-                        <div class="dd-gate-fine">Free. Confirm your email to unlock. Unsubscribe anytime.</div>
-                    </div>
-                </div>`);
-            const form = document.getElementById('dd-gate-form');
-            form.addEventListener('submit', ddSubmit);
-        }
+/* ===== Filters, search, sort ===== */
+function setupFilters() {
+  const btns = document.querySelectorAll('.filter-btn'), search = document.getElementById('search-input'), ths = document.querySelectorAll('th.sortable');
+  let filter = 'all', sort = { col: -1, dir: 'none' };
+  const rows = () => document.querySelectorAll('#holdings-body tr');
+  function apply() {
+    const q = (search.value || '').toLowerCase().replace('$', '').trim();
+    rows().forEach(r => { r.style.display = (filter === 'all' || r.dataset.category === filter) && (!q || r.textContent.toLowerCase().includes(q)) ? '' : 'none'; });
+  }
+  btns.forEach(b => b.onclick = () => { btns.forEach(x => x.classList.remove('active')); b.classList.add('active'); filter = b.dataset.filter; apply(); });
+  search.oninput = () => { apply(); if (search.value && window.scrollY < 300) document.getElementById('holdings').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  ths.forEach(th => th.onclick = () => {
+    const c = +th.dataset.column;
+    if (sort.col === c) sort.dir = sort.dir === 'asc' ? 'desc' : sort.dir === 'desc' ? 'none' : 'asc'; else { sort.col = c; sort.dir = 'asc'; }
+    if (sort.dir === 'none') sort.col = -1;
+    ths.forEach(h => h.classList.remove('sort-asc', 'sort-desc'));
+    if (sort.dir !== 'none') th.classList.add('sort-' + sort.dir);
+    if (sort.dir === 'none') return;
+    const tb = document.getElementById('holdings-body'), arr = Array.from(tb.querySelectorAll('tr'));
+    arr.sort((a, b) => { const x = a.cells[c].textContent.trim(), y = b.cells[c].textContent.trim(), nx = num(x), ny = num(y); const cmp = !isNaN(nx) && !isNaN(ny) ? nx - ny : x.localeCompare(y); return sort.dir === 'asc' ? cmp : -cmp; });
+    arr.forEach(r => tb.appendChild(r)); apply();
+  });
+  apply();
+}
+function showError(m) { document.getElementById('table-wrapper').innerHTML = `<div class="loading" style="color:var(--red)">${m}</div>`; }
 
-        const DD_DISPOSABLE = /@(mailinator|guerrillamail|10minutemail|tempmail|temp-mail|yopmail|trashmail|sharklasers|getnada|dispostable|maildrop|throwawaymail|fakeinbox|mintemail|mohmal|emailondeck|moakt|burnermail|spamgourmet)\./i;
-        const DD_TYPOS = { 'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmaill.com': 'gmail.com', 'gamil.com': 'gmail.com',
-            'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'outlok.com': 'outlook.com', 'iclod.com': 'icloud.com', 'icloud.co': 'icloud.com' };
+/* ===== Calculator ===== */
+function calc() {
+  const a = +document.getElementById('amt').value, y = a * PORT_YIELD;
+  document.getElementById('amtv').textContent = '$' + a.toLocaleString();
+  document.getElementById('oy').textContent = '$' + Math.round(y).toLocaleString();
+  document.getElementById('om').textContent = '$' + Math.round(y / 12).toLocaleString();
+  document.getElementById('ow').textContent = '$' + Math.round(y / 52).toLocaleString();
+}
+document.getElementById('amt').addEventListener('input', calc); calc();
 
-        function ddSubmit(e) {
-            e.preventDefault();
-            const form = e.target, err = document.getElementById('dd-gate-err'), btn = form.querySelector('button');
-            err.textContent = '';
-            if (form.website.value) return;
-            const email = form.email.value.trim().toLowerCase();
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please enter a valid email address.'; return; }
-            if (DD_DISPOSABLE.test(email)) { err.textContent = 'Please use your real email address. Throwaway inboxes can\'t confirm.'; return; }
-            const dom = email.split('@')[1];
-            if (DD_TYPOS[dom]) { err.textContent = 'Did you mean ' + email.split('@')[0] + '@' + DD_TYPOS[dom] + '?'; form.email.value = email.split('@')[0] + '@' + DD_TYPOS[dom]; return; }
-            btn.disabled = true; btn.textContent = 'Sending...';
-            const fd = new FormData();
-            fd.append('fields[email]', email); fd.append('ml-submit', '1'); fd.append('anticsrf', 'true');
-            fetch(DD_FORM, { method: 'POST', body: fd, mode: 'cors' })
-                .then(r => r.json().catch(() => ({ success: r.ok })))
-                .catch(() => fetch(DD_FORM, { method: 'POST', body: fd, mode: 'no-cors' }).then(() => ({ success: true })))
-                .then(res => {
-                    if (!res || !res.success) throw new Error('fail');
-                    if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'holdings_unlock' });
-                    document.getElementById('dd-gate-card').innerHTML = `
-                        <div class="dd-gate-done">
-                            <div class="dd-lock">📬</div>
-                            <h3>Check your inbox!</h3>
-                            <p>I just sent a confirmation email to <b>${email.replace(/</g, '')}</b>.</p>
-                            <p>Click <b>"Confirm and see my holdings"</b> in that email and my full portfolio unlocks instantly.</p>
-                            <div class="dd-gate-fine">Not there in a minute? Check your Promotions or Spam folder.</div>
-                        </div>`;
-                })
-                .catch(() => { btn.disabled = false; btn.textContent = 'Unlock My Holdings'; err.textContent = 'Something went wrong. Please try again.'; });
-        }
+/* ===== Income projection chart ===== */
+let YRS = 5;
+function drawProj() {
+  if (!ANNUAL) return;
+  const box = document.getElementById('cbox'), sv = document.getElementById('csvg');
+  const W = Math.max(300, box.clientWidth || 600), H = W < 520 ? 200 : 230, L = 52, R = 10, T = 12, B = 24;
+  sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const n = YRS * 12, pts = []; for (let m = 0; m <= n; m++) pts.push(ANNUAL * Math.pow(1 + PORT_YIELD / 12, m));
+  const mn = ANNUAL * .96, mx = pts[n] * 1.04, x = i => L + (W - L - R) * i / n, y = v => T + (H - T - B) * (1 - (v - mn) / (mx - mn));
+  let g = '<defs><linearGradient id="fg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2FB67C" stop-opacity=".32"/><stop offset="1" stop-color="#2FB67C" stop-opacity="0"/></linearGradient></defs>';
+  for (let k = 0; k <= 4; k++) { const v = mn + (mx - mn) * k / 4; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#EFEFEC"/><text x="${L - 7}" y="${y(v) + 4}" text-anchor="end" font-size="10.5" fill="#8D928F">$${Math.round(v / 1000)}K</text>`; }
+  const step = YRS <= 1 ? 3 : YRS <= 5 ? 12 : YRS <= 10 ? 24 : 60;
+  for (let i = 0; i <= n; i += step) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === n ? 'end' : 'middle'}" font-size="10.5" fill="#8D928F">${i === 0 ? 'Today' : '+' + (i >= 12 ? i / 12 + 'y' : i + 'mo')}</text>`;
+  const d = pts.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1)).join('');
+  g += `<path d="${d}L${x(n)},${H - B}L${L},${H - B}Z" fill="url(#fg)"/><path d="${d}" fill="none" stroke="#1C6B4A" stroke-width="2.4"/><line id="cx" y1="${T}" y2="${H - B}" stroke="#141815" stroke-opacity=".2" display="none"/><circle id="cd" r="5" fill="#1C6B4A" stroke="#fff" stroke-width="2" display="none"/><rect id="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/>`;
+  sv.innerHTML = g;
+  const tip = document.getElementById('ctip'), hit = sv.querySelector('#hit');
+  const mv = e => { const r = sv.getBoundingClientRect(), cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left, i = Math.max(0, Math.min(n, Math.round((cx * W / r.width - L) / (W - L - R) * n))), v = pts[i];
+    const l = sv.querySelector('#cx'); l.setAttribute('x1', x(i)); l.setAttribute('x2', x(i)); l.removeAttribute('display');
+    const c = sv.querySelector('#cd'); c.setAttribute('cx', x(i)); c.setAttribute('cy', y(v)); c.removeAttribute('display');
+    tip.innerHTML = '$' + Math.round(v).toLocaleString() + ' / yr<small>' + (i === 0 ? 'Today' : 'In ' + (i >= 12 ? (i / 12).toFixed(1) + ' years' : i + ' months')) + ' · $' + Math.round(v / 12).toLocaleString() + '/mo</small>';
+    tip.style.display = 'block'; tip.style.left = Math.min(Math.max(x(i) * r.width / W, 70), r.width - 70) + 'px'; tip.style.top = (y(v) * r.height / H) + 'px'; };
+  hit.addEventListener('mousemove', mv); hit.addEventListener('touchmove', mv, { passive: true });
+  hit.addEventListener('mouseleave', () => { tip.style.display = 'none'; sv.querySelector('#cx').setAttribute('display', 'none'); sv.querySelector('#cd').setAttribute('display', 'none'); });
+}
+document.querySelectorAll('#yrs button').forEach(b => b.onclick = () => { document.querySelectorAll('#yrs button').forEach(x => x.classList.remove('on')); b.classList.add('on'); YRS = +b.dataset.y; drawProj(); });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawProj, 150); });
 
-        function updateStats(data) {
-            if (!data || data.length === 0) return;
-
-            let totalAnnualIncome = 0;
-            const headers = Object.keys(data[0]);
-            
-            if (headers.length >= 8) {
-                const column8Name = headers[7];
-                const cellH2Value = data[0][column8Name];
-                if (cellH2Value) {
-                    totalAnnualIncome = parseFloat(String(cellH2Value).replace(/[$,]/g, ''));
-                }
-            }
-
-            if (isNaN(totalAnnualIncome) || totalAnnualIncome === 0) {
-                for (let i = 0; i < Math.min(3, data.length); i++) {
-                    const row = data[i];
-                    for (let key in row) {
-                        const value = row[key];
-                        if (String(value).includes('$') && String(value).includes(',')) {
-                            const numValue = parseFloat(String(value).replace(/[$,]/g, ''));
-                            if (numValue > 1000) {
-                                totalAnnualIncome = numValue;
-                                break;
-                            }
-                        }
-                    }
-                    if (totalAnnualIncome > 0) break;
-                }
-            }
-
-            const monthlyIncome = totalAnnualIncome / 12;
-            const weeklyIncome = totalAnnualIncome / 52;
-
-            document.getElementById('annual-income').textContent = formatCurrency(totalAnnualIncome);
-            document.getElementById('monthly-income').textContent = formatCurrency(monthlyIncome);
-            document.getElementById('weekly-income').textContent = formatCurrency(weeklyIncome);
-        }
-
-        function formatCurrency(value) {
-            if (value >= 1000000) return '$' + (value / 1000000).toFixed(2) + 'M';
-            else if (value >= 10000) return '$' + (value / 1000).toFixed(1) + 'K';
-            else if (value >= 1000) return '$' + (value / 1000).toFixed(2) + 'K';
-            else return '$' + value.toFixed(2);
-        }
-
-        function setupFilters() {
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            const tableRows = document.querySelectorAll('#holdings-body tr');
-            const searchInput = document.getElementById('search-input');
-            const tableHeaders = document.querySelectorAll('th.sortable');
-            let currentFilter = 'all';
-            let currentSort = { column: -1, direction: 'none' };
-
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    currentFilter = btn.dataset.filter;
-                    applyFilters();
-                });
-            });
-
-            if (searchInput) {
-                searchInput.addEventListener('input', (e) => applyFilters());
-            }
-
-            tableHeaders.forEach(header => {
-                header.addEventListener('click', () => {
-                    const columnIndex = parseInt(header.dataset.column);
-                    
-                    if (currentSort.column === columnIndex) {
-                        if (currentSort.direction === 'asc') currentSort.direction = 'desc';
-                        else if (currentSort.direction === 'desc') {
-                            currentSort.direction = 'none';
-                            currentSort.column = -1;
-                        } else currentSort.direction = 'asc';
-                    } else {
-                        currentSort.column = columnIndex;
-                        currentSort.direction = 'asc';
-                    }
-
-                    tableHeaders.forEach(h => h.classList.remove('sort-asc', 'sort-desc'));
-                    if (currentSort.direction === 'asc') header.classList.add('sort-asc');
-                    else if (currentSort.direction === 'desc') header.classList.add('sort-desc');
-
-                    sortTable(columnIndex, currentSort.direction);
-                    applyFilters();
-                });
-            });
-
-            function sortTable(columnIndex, direction) {
-                if (direction === 'none') return;
-
-                const tbody = document.getElementById('holdings-body');
-                const rowsArray = Array.from(tbody.querySelectorAll('tr'));
-
-                rowsArray.sort((a, b) => {
-                    let aValue = a.cells[columnIndex].textContent.trim();
-                    let bValue = b.cells[columnIndex].textContent.trim();
-
-                    const aNum = parseFloat(aValue.replace(/[$,%]/g, '').replace(/,/g, ''));
-                    const bNum = parseFloat(bValue.replace(/[$,%]/g, '').replace(/,/g, ''));
-
-                    let comparison = 0;
-                    if (!isNaN(aNum) && !isNaN(bNum)) comparison = aNum - bNum;
-                    else comparison = aValue.localeCompare(bValue);
-
-                    return direction === 'asc' ? comparison : -comparison;
-                });
-
-                rowsArray.forEach(row => tbody.appendChild(row));
-            }
-
-            function applyFilters() {
-                const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
-
-                tableRows.forEach(row => {
-                    const matchesFilter = currentFilter === 'all' || row.dataset.category === currentFilter;
-                    const matchesSearch = searchTerm === '' || row.textContent.toLowerCase().includes(searchTerm);
-
-                    row.style.display = (matchesFilter && matchesSearch) ? '' : 'none';
-                });
-            }
-
-            tableRows.forEach(row => {
-                row.addEventListener('mouseenter', () => row.style.transform = 'scale(1.01)');
-                row.addEventListener('mouseleave', () => row.style.transform = 'scale(1)');
-            });
-        }
-
-        function showError(message) {
-            const tableWrapper = document.getElementById('table-wrapper');
-            tableWrapper.innerHTML = `
-                <div class="loading">
-                    <p style="color: var(--accent-danger);">${message}</p>
-                    <p style="margin-top: 1rem; font-size: 0.875rem;">Please check your spreadsheet URL and ensure it's published to the web.</p>
-                </div>
-            `;
-        }
-
-        // Promotion modal logic - shows only once, after 15 seconds
-        document.addEventListener('DOMContentLoaded', () => {
-            const modal = document.getElementById('promo-modal');
-            const closeBtns = document.querySelectorAll('#close-modal, #close-modal-btn');
-            const goBtn = document.getElementById('go-to-etfs');
-
-            const hasSeenPromo = localStorage.getItem('seenTopDividendETFsPromo');
-
-            if (!hasSeenPromo && modal) {
-                setTimeout(() => {
-                    modal.style.display = 'flex';
-                    setTimeout(() => modal.classList.add('show'), 100);
-                }, 15000); // 15 seconds
-            }
-
-            closeBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    modal.classList.remove('show');
-                    setTimeout(() => {
-                        modal.style.display = 'none';
-                    }, 400);
-                    localStorage.setItem('seenTopDividendETFsPromo', 'true');
-                });
-            });
-
-            if (goBtn) {
-                goBtn.addEventListener('click', () => {
-                    localStorage.setItem('seenTopDividendETFsPromo', 'true');
-                });
-            }
-
-            // Dismiss sticky banner
-            const dismissBtn = document.getElementById('dismiss-sticky');
-            const stickyBar = document.getElementById('sticky-yt-bar');
-            if (dismissBtn && stickyBar) {
-                dismissBtn.addEventListener('click', () => {
-                    stickyBar.style.transition = 'transform 0.4s ease';
-                    stickyBar.style.transform = 'translateY(100%)';
-                    setTimeout(() => stickyBar.style.display = 'none', 500);
-                });
-            }
-        });
-
-        loadHoldings();
-    </script>
+loadHoldings();
+</script>
 </body>
 </html>
