@@ -44,7 +44,7 @@
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
       {"@type":"Question","name":"How long has Devoted Dividend been dividend investing?","acceptedAnswer":{"@type":"Answer","text":"About 11 years. I became financially free at 31 through dividend investing and now live off the income my portfolio pays."}},
       {"@type":"Question","name":"How often is the portfolio updated?","acceptedAnswer":{"@type":"Answer","text":"The holdings are pulled from my portfolio spreadsheet and updated often, usually weekly. Prices and yields can lag, so always double check before you act on anything."}},
-      {"@type":"Question","name":"How do I see all of the holdings?","acceptedAnswer":{"@type":"Answer","text":"The first 10 holdings are public. Enter your email and confirm it to unlock every holding with share counts, cost basis and the income each one pays. It is free."}},
+      {"@type":"Question","name":"How do I see all of the holdings?","acceptedAnswer":{"@type":"Answer","text":"The first 5 holdings are public. Enter your email and confirm it to unlock every holding with share counts, cost basis and the income each one pays. It is free."}},
       {"@type":"Question","name":"Is this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. This is my personal portfolio shared for educational and entertainment purposes. Nothing here is a buy or sell signal. Always do your own research."}}
     ]}
     </script>
@@ -285,9 +285,64 @@
       h1{letter-spacing:-1px}
     }
     @media (prefers-reduced-motion:reduce){.mq .track{animation:none}}
+    /* ===== Email capture everywhere ===== */
+    .topbar{position:sticky;top:0;z-index:40;background:linear-gradient(90deg,#08241B,#0F3D2E 50%,#08241B);color:#EFFFF6;border-bottom:2px solid #F5C542;box-shadow:0 8px 24px rgba(8,36,27,.25);transition:transform .35s ease,opacity .35s ease}
+    .topbar.gone{transform:translateY(-110%);opacity:0;pointer-events:none}
+    .topbar-in{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+    .topbar-txt{font-size:14px;font-weight:700;letter-spacing:-.2px}
+    .topbar-txt b{color:#FFD54A}
+    .topbar-txt small{display:block;font-size:11.5px;font-weight:500;color:#A9DCC4}
+    .ml-form{display:flex;gap:8px;position:relative}
+    .ml-form input[type=email]{height:42px;min-width:0;width:240px;border:2px solid transparent;border-radius:10px;padding:0 12px;font-size:14px;background:#fff;color:var(--ink)}
+    .ml-form input[type=email]:focus{outline:0;border-color:#F5C542}
+    .gold{background:linear-gradient(180deg,#FFD43B,#F5B000);color:#1F1600;border:0;font-weight:800;cursor:pointer;border-radius:10px;white-space:nowrap;box-shadow:0 0 0 0 rgba(245,183,0,.55),0 8px 22px rgba(245,183,0,.35);animation:goldpulse 2.2s infinite}
+    .gold:hover{filter:brightness(1.05)}
+    @keyframes goldpulse{0%{box-shadow:0 0 0 0 rgba(245,183,0,.6),0 8px 22px rgba(245,183,0,.35)}70%{box-shadow:0 0 0 14px rgba(245,183,0,0),0 8px 22px rgba(245,183,0,.35)}100%{box-shadow:0 0 0 0 rgba(245,183,0,0),0 8px 22px rgba(245,183,0,.35)}}
+    .ml-form button{height:42px;padding:0 16px;font-size:14px}
+    .ml-msg{font-size:13.5px;font-weight:700;color:#FFD54A}
+    .ml-err{font-size:12px;color:#FFB4B4;width:100%;text-align:center}
+    .unlock-big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:620px;margin:26px auto 0;height:68px;font-size:clamp(16px,2.4vw,20px);border-radius:16px;letter-spacing:-.3px}
+    .unlock-big small{font-size:12.5px;font-weight:700;opacity:.75}
+    .cta-row{margin-top:14px!important}
+    .dd-gate-card{border-color:#F5B700!important;box-shadow:0 0 0 6px rgba(245,197,66,.18),0 40px 100px rgba(15,61,46,.28)!important}
+    .dd-gate-form button{background:linear-gradient(180deg,#FFD43B,#F5B000)!important;color:#1F1600!important;font-weight:800!important;animation:goldpulse 2.2s infinite}
+    .capture{margin-top:46px;border-radius:22px;padding:30px 28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+    .capture.dark{background:radial-gradient(120% 120% at 0% 0%,#1E6B4C,#0F3D2E 55%,#08241B);color:#EFFFF6}
+    .capture.light{background:#FFF8E1;border:2px solid #F5C542}
+    .capture .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#F5C542}
+    .capture.light .k{color:#9A6B00}
+    .capture h3{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-1px;line-height:1.15;margin-top:6px}
+    .capture p{font-size:14px;margin-top:8px;opacity:.85}
+    .capture ul{list-style:none;margin-top:12px;display:grid;gap:5px;font-size:13px;font-weight:700}
+    .capture.dark ul{color:#9BF5C8}.capture.light ul{color:var(--green3)}
+    .capture .ml-form{flex-direction:column}
+    .capture .ml-form input[type=email]{width:100%;height:54px;font-size:15px;border:2px solid var(--line)}
+    .capture .ml-form button{height:54px;font-size:16px}
+    .capture .fine{font-size:11.5px;opacity:.7;margin-top:8px;text-align:center}
+    .capture.light .ml-msg{color:var(--green3)}.capture.light .ml-err{color:var(--red)}
+    @media (max-width:760px){
+      .topbar-in{gap:8px;padding:9px 12px}
+      .topbar-txt{font-size:13px;text-align:center;width:100%}.topbar-txt small{display:none}
+      .topbar .ml-form{width:100%}.topbar .ml-form input[type=email]{flex:1;width:auto;height:40px}.topbar .ml-form button{height:40px;padding:0 12px;font-size:13px}
+      .capture{grid-template-columns:minmax(0,1fr);padding:24px 18px}
+      .unlock-big{height:60px}
+    }
+    @media (prefers-reduced-motion:reduce){.gold,.dd-gate-form button{animation:none!important}}
     </style>
 </head>
 <body>
+
+<!-- Sticky email capture: hides once the portfolio unlock box comes into view -->
+<div class="topbar" id="topbar">
+  <div class="topbar-in">
+    <div class="topbar-txt">🎁 Get my <b>7 Free ETF Picks</b><small>Growth + income potential, no price decay. Straight to your inbox.</small></div>
+    <form class="ml-form" data-ml="picks" novalidate>
+      <input type="email" name="email" placeholder="Your email" aria-label="Email address" autocomplete="email" required>
+      <span style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
+      <button class="gold" type="submit">Send my picks</button>
+    </form>
+  </div>
+</div>
 
 <!-- Sponsor rails: 4 left, 4 right (desktop). Mobile shows scrolling strips + square grids. -->
 <aside class="rail left" id="railL" aria-label="Sponsors"></aside>
@@ -317,9 +372,9 @@
         <div class="money-chips"><span><b id="holding-count">63</b> holdings</span><span><b>11 yrs</b> dividend investing</span><span><b>Free at 31</b></span><span><b>84K+</b> on X</span></div>
     </section>
 
+    <a class="gold unlock-big" href="#holdings" id="hero-unlock">🔓 Unlock all <span id="unlock-count">63</span> of my holdings <small>FREE</small></a>
     <div class="cta-row">
         <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search-input" placeholder='Search my holdings, e.g. "JEPI"' aria-label="Search holdings"></label>
-        <a class="btn" href="#holdings" id="hero-unlock">🔓 Unlock all holdings</a>
     </div>
     <nav class="mini-nav"><a href="#holdings">Portfolio</a><i>·</i><a href="#income">Income</a><i>·</i><a href="#story">My story</a><i>·</i><a href="#tools">Tools</a><i>·</i><a href="https://x.com/DevotedDividend" target="_blank" rel="noopener">X</a><i>·</i><a href="https://buy.stripe.com/fZu14o1g95ym5HVeFa1Fe0s" target="_blank" rel="noopener">Advertise ($99/mo)</a></nav>
 
@@ -351,6 +406,17 @@
     </section>
 
 
+    <section class="capture dark" id="updates-capture">
+        <div><div class="k">Free · Portfolio updates</div><h3>Get my portfolio updates in your inbox</h3>
+            <p>Follow along as my income grows. You also unlock every holding on this page.</p>
+            <ul><li>✓ What I'm buying and adding to</li><li>✓ My dividend income as it grows</li><li>✓ Full portfolio access, 100% free</li></ul></div>
+        <div><form class="ml-form" data-ml="updates" novalidate>
+            <input type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required>
+            <span style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
+            <button class="gold" type="submit">📬 Send me updates</button>
+        </form><div class="fine">Free. Unsubscribe anytime.</div></div>
+    </section>
+
     <div class="sq-grid" id="sqBottom" aria-label="Sponsors"></div>
 
     <section class="sec" id="tools">
@@ -365,11 +431,22 @@
         </div>
     </section>
 
+    <section class="capture light" id="picks-capture">
+        <div><div class="k">Free · 7 ETF picks</div><h3>My 7 Free ETF Picks with growth + income potential</h3>
+            <p>Picked from 160+ income ETFs. No price decay, solid yields. Sent straight to your inbox.</p>
+            <ul><li>✓ 7 ETFs I'd look at right now</li><li>✓ Growth and income in one list</li><li>✓ No price decay funds</li></ul></div>
+        <div><form class="ml-form" data-ml="picks" novalidate>
+            <input type="email" name="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required>
+            <span style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
+            <button class="gold" type="submit">🎁 Send my 7 free picks</button>
+        </form><div class="fine">Free. Unsubscribe anytime.</div></div>
+    </section>
+
     <section class="sec">
         <div class="sec-h"><h2>Questions</h2></div>
         <details><summary>How long have you been dividend investing?</summary><p>About 11 years. I became financially free at 31 through dividend investing and now live off the income my portfolio pays.</p></details>
         <details><summary>How often is the portfolio updated?</summary><p>The holdings come straight from my portfolio spreadsheet and are updated often, usually weekly. Prices and yields can lag, so double check before you act on anything.</p></details>
-        <details><summary>How do I see all of the holdings?</summary><p>The first 10 holdings are public. Enter your email and confirm it to unlock every holding with share counts, cost basis and the income each one pays. It's free.</p></details>
+        <details><summary>How do I see all of the holdings?</summary><p>The first 5 holdings are public. Enter your email and confirm it to unlock every holding with share counts, cost basis and the income each one pays. It's free.</p></details>
         <details><summary>Is this financial advice?</summary><p>No. This is my personal portfolio, shared for educational and entertainment purposes. Nothing here is a buy or sell signal. Always do your own research.</p></details>
         <details><summary>Can my brand sponsor this site?</summary><p>Yes. There are 8 square sponsor spots on every page for $99 a month each, cancel anytime. <a href="https://buy.stripe.com/fZu14o1g95ym5HVeFa1Fe0s" target="_blank" rel="noopener" style="text-decoration:underline">Grab an open spot here</a>, then send your logo and link to Business@TopDividendETFs.com</p></details>
     </section>
@@ -392,9 +469,8 @@ const SPONSORS = [
   { name: 'FAST Graphs', tag: 'The fundamentals analyzer. See fair value fast.', cta: 'Try FAST Graphs →', url: 'https://www.fastgraphs.com/?utm_source=partner&utm_medium=devoteddividend&utm_campaign=june2026banner', logo: '/img/sp-fastgraphs.png', theme: 't-fg' },
   { name: 'iTrustCapital', tag: 'The crypto IRA for long-term investors. $100 bonus when you fund $1,000+', cta: 'Get started →', url: 'https://www.itrustcapital.com/go/devoted-dividend', logo: '/img/sp-itrustcapital.png', theme: 't-it' },
   { name: 'TopDividendETFsPRO', tag: '160+ income ETFs with ratings, tax grades and price decay', cta: 'Get PRO →', url: 'https://topdividendetfspro.com/?utm_source=devoteddividend&utm_medium=square&utm_campaign=pro', logo: '/img/sp-topdividendetfspro.png', theme: 't-pro' },
-  { name: 'Top Dividend Tools', tag: 'Every tracker, screener and calculator for dividend investors', cta: 'Explore tools →', url: 'https://topdividendtools.com/', logo: '/img/sp-topdividendtools.png', theme: 't-tdt' },
   { name: 'My Dividend Guide', tag: 'My step-by-step guide, beginner to advanced', cta: 'Get the guide →', url: 'https://dividendempire2000.gumroad.com/l/DividendInvestingg?layout=profile', logo: '/img/dd-logo.png', theme: 't-dg' },
-  null, null
+  null, null, null
 ];
 const OPEN_URL = 'https://buy.stripe.com/fZu14o1g95ym5HVeFa1Fe0s';
 const openLeft = SPONSORS.filter(s => !s).length;
@@ -449,7 +525,7 @@ function renderTable(raw) {
   let data = cleanRows(raw, headers);
   if (!data.length) { wrap.innerHTML = '<div class="loading">No holdings found</div>'; return; }
   const total = data.length;
-  document.getElementById('holding-count').textContent = total;
+  document.getElementById('holding-count').textContent = total; document.getElementById('unlock-count').textContent = total;
   const yCol = headers.find(h => /dividend yield/i.test(h)) || headers[5];
   const pCol = headers.find(h => /closing price|price/i.test(h)) || headers[4];
 
@@ -470,13 +546,14 @@ function renderTable(raw) {
   html += '</tbody></table>';
   wrap.innerHTML = html;
   if (locked) ddRenderGate(wrap, headers, total);
+  else { const hb = document.getElementById('hero-unlock'); hb.innerHTML = '📊 See all ' + total + ' of my holdings'; }
   setupFilters();
 }
 
 /* ===== Holdings email gate (MailerLite double opt-in, same as before) ===== */
 const DD_FORM = 'https://assets.mailerlite.com/jsonp/2512297/forms/200438469419337259/subscribe';
 const DD_KEY = 'ddPortfolioUnlocked';
-const DD_PREVIEW = 10;
+const DD_PREVIEW = 5;
 const DD_SENSITIVE = /(# of shares|shares|avg cost|cost per share|yield on cost|yearly|monthly|annual income|estimated)/i;
 function ddIsUnlocked() {
   try {
@@ -548,6 +625,49 @@ function ddSubmit(e) {
     .catch(() => { btn.disabled = false; btn.textContent = 'Unlock my holdings'; err.textContent = 'Something went wrong. Please try again.'; });
 }
 document.getElementById('hero-unlock').addEventListener('click', e => { const g = document.getElementById('dd-gate-card'); if (!g) return; e.preventDefault(); g.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => { const i = document.querySelector('#dd-gate-form input[type=email]'); if (i) i.focus({ preventScroll: true }); }, 700); });
+
+/* ===== Extra email capture forms (7 picks + portfolio updates) ===== */
+const ML_FORMS = { picks: 'https://assets.mailerlite.com/jsonp/2512297/forms/200418199604299666/subscribe', updates: DD_FORM };
+const ML_DONE = { picks: "You're in! Check your inbox for your 7 free ETF picks.", updates: "You're in! Check your inbox to confirm and unlock my full portfolio." };
+document.querySelectorAll('form[data-ml]').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault();
+  const kind = f.dataset.ml, btn = f.querySelector('button'), label = btn.textContent;
+  let err = f.parentElement.querySelector('.ml-err');
+  if (!err) { err = document.createElement('div'); err.className = 'ml-err'; f.insertAdjacentElement('afterend', err); }
+  err.textContent = '';
+  if (f.website.value) return;
+  let email = f.email.value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please enter a valid email address.'; return; }
+  if (DD_DISPOSABLE.test(email)) { err.textContent = 'Please use your real email address.'; return; }
+  const dom = email.split('@')[1];
+  if (DD_TYPOS[dom]) { f.email.value = email.split('@')[0] + '@' + DD_TYPOS[dom]; err.textContent = 'Did you mean ' + f.email.value + '?'; return; }
+  btn.disabled = true; btn.textContent = 'Sending...';
+  const fd = new FormData(); fd.append('fields[email]', email); fd.append('ml-submit', '1'); fd.append('anticsrf', 'true');
+  fetch(ML_FORMS[kind], { method: 'POST', body: fd, mode: 'cors' })
+    .then(r => r.json().catch(() => ({ success: r.ok })))
+    .catch(() => fetch(ML_FORMS[kind], { method: 'POST', body: fd, mode: 'no-cors' }).then(() => ({ success: true })))
+    .then(res => {
+      if (!res || !res.success) throw new Error('fail');
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: kind === 'picks' ? 'dd_7_free_picks' : 'dd_portfolio_updates' });
+      try { localStorage.setItem('ddJoined_' + kind, '1'); } catch (x) {}
+      f.outerHTML = '<div class="ml-msg">' + ML_DONE[kind] + '</div>';
+      err.remove();
+      if (kind === 'picks') setTimeout(() => document.getElementById('topbar').classList.add('gone'), 3500);
+    })
+    .catch(() => { btn.disabled = false; btn.textContent = label; err.textContent = 'Something went wrong. Please try again.'; });
+}));
+/* Sticky bar stays until the unlock box (or the holdings, if already unlocked) scrolls into view */
+(function () {
+  const bar = document.getElementById('topbar');
+  let joined = false; try { joined = localStorage.getItem('ddJoined_picks') === '1'; } catch (x) {}
+  if (joined) { bar.remove(); return; }
+  function check() {
+    const t = document.getElementById('dd-gate-card') || document.getElementById('holdings');
+    const top = t.getBoundingClientRect().top;
+    bar.classList.toggle('gone', top < window.innerHeight * 0.55);
+  }
+  addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
+})();
 
 /* ===== Stats ===== */
 function fmtK(v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? '$' + (v / 1e3).toFixed(1) + 'K' : v >= 1e3 ? '$' + (v / 1e3).toFixed(2) + 'K' : '$' + v.toFixed(2); }
